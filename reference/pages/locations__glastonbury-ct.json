@@ -1,0 +1,482 @@
+{
+  "title": "Roofing & Demolition in Glastonbury, CT | Argueta Roofing",
+  "meta": {
+    "viewport": "width=device-width, initial-scale=1.0",
+    "description": "Roofing repairs, replacements, and demolition for Glastonbury's commercial buildings and professional offices. Free estimates from Argueta Roofing. Call (470) 624-1232.",
+    "og:type": "website",
+    "og:site_name": "Argueta Roofing",
+    "og:url": "https://argueta-roofing.com/locations/glastonbury-ct",
+    "og:title": "Roofing & Demolition in Glastonbury, CT | Argueta Roofing",
+    "og:description": "Roofing repairs, replacements, and demolition for Glastonbury's commercial buildings and professional offices. Free estimates from Argueta Roofing. Call (470) 624-1232.",
+    "og:image": "https://argueta-roofing.com/images/og-image.png",
+    "twitter:card": "summary_large_image",
+    "twitter:title": "Roofing & Demolition in Glastonbury, CT | Argueta Roofing",
+    "twitter:description": "Roofing repairs, replacements, and demolition for Glastonbury's commercial buildings and professional offices. Free estimates from Argueta Roofing. Call (470) 624-1232.",
+    "twitter:image": "https://argueta-roofing.com/images/og-image.png"
+  },
+  "ld": [],
+  "links": [
+    "mailto:arguetaivis3@gmail.com",
+    "tel:4706241232",
+    "/",
+    "/services",
+    "/locations",
+    "/gallery",
+    "/blog",
+    "/about",
+    "https://translate.google.com"
+  ],
+  "imgs": [
+    {
+      "src": "https://argueta-roofing.com/assets/logo-WJon1MhX.png",
+      "alt": "Argueta Roofing"
+    },
+    {
+      "src": "https://www.gstatic.com/images/branding/googlelogo/1x/googlelogo_color_42x16dp.png",
+      "alt": "Google Translate"
+    },
+    {
+      "src": "https://fonts.gstatic.com/s/i/productlogos/translate/v14/24px.svg",
+      "alt": ""
+    }
+  ],
+  "bgs": [
+    "url(\"https://www.gstatic.com/images/branding/product/2x/translate_24dp.png\")"
+  ],
+  "videos": [],
+  "fonts": [
+    [
+      "Inter 400 14px",
+      16
+    ],
+    [
+      "Inter 600 14px",
+      10
+    ],
+    [
+      "Inter 500 14px",
+      8
+    ],
+    [
+      "Poppins 400 15px",
+      6
+    ],
+    [
+      "Poppins 400 18px",
+      6
+    ],
+    [
+      "Inter 700 11px",
+      5
+    ],
+    [
+      "Inter 400 18px",
+      4
+    ],
+    [
+      "Inter 400 12px",
+      4
+    ],
+    [
+      "Poppins 700 18px",
+      3
+    ],
+    [
+      "Inter 700 14px",
+      2
+    ],
+    [
+      "arial 400 13.3333px",
+      2
+    ],
+    [
+      "Poppins 700 64px",
+      1
+    ],
+    [
+      "Poppins 700 20px",
+      1
+    ],
+    [
+      "Poppins 700 24px",
+      1
+    ],
+    [
+      "Inter 400 16px",
+      1
+    ]
+  ],
+  "colors": [
+    [
+      "rgb(255, 255, 255)",
+      13
+    ],
+    [
+      "rgba(255, 255, 255, 0.8)",
+      11
+    ],
+    [
+      "rgb(15, 28, 46)",
+      9
+    ],
+    [
+      "rgba(15, 28, 46, 0.8)",
+      9
+    ],
+    [
+      "rgba(255, 255, 255, 0.75)",
+      6
+    ],
+    [
+      "rgba(15, 28, 46, 0.85)",
+      5
+    ],
+    [
+      "rgb(208, 27, 39)",
+      3
+    ],
+    [
+      "rgb(102, 102, 102)",
+      3
+    ],
+    [
+      "rgba(255, 255, 255, 0.85)",
+      2
+    ],
+    [
+      "rgba(255, 255, 255, 0.65)",
+      2
+    ],
+    [
+      "rgba(255, 255, 255, 0.6)",
+      2
+    ],
+    [
+      "rgb(10, 44, 92)",
+      1
+    ],
+    [
+      "rgba(255, 255, 255, 0.7)",
+      1
+    ],
+    [
+      "rgb(100, 183, 247)",
+      1
+    ],
+    [
+      "rgb(87, 99, 117)",
+      1
+    ]
+  ],
+  "bgColors": [
+    [
+      "rgb(255, 255, 255)",
+      17
+    ],
+    [
+      "rgb(208, 27, 39)",
+      6
+    ],
+    [
+      "rgb(231, 234, 238)",
+      3
+    ],
+    [
+      "rgb(10, 44, 92)",
+      2
+    ],
+    [
+      "rgb(100, 183, 247)",
+      2
+    ],
+    [
+      "rgba(255, 255, 255, 0.1)",
+      2
+    ],
+    [
+      "rgb(249, 250, 251)",
+      1
+    ],
+    [
+      "rgba(255, 255, 255, 0.05)",
+      1
+    ],
+    [
+      "rgba(100, 183, 247, 0.15)",
+      1
+    ],
+    [
+      "rgba(255, 255, 255, 0.92)",
+      1
+    ],
+    [
+      "rgba(208, 27, 39, 0.1)",
+      1
+    ],
+    [
+      "rgba(208, 27, 39, 0.2)",
+      1
+    ],
+    [
+      "rgba(249, 250, 251, 0.6)",
+      1
+    ],
+    [
+      "rgba(0, 0, 0, 0.5)",
+      1
+    ],
+    [
+      "rgba(231, 234, 238, 0.6)",
+      1
+    ]
+  ],
+  "blocks": [
+    [
+      "BUTTON",
+      "EN"
+    ],
+    [
+      "BUTTON",
+      "ES"
+    ],
+    [
+      "LI",
+      "Home"
+    ],
+    [
+      "LI",
+      "Services"
+    ],
+    [
+      "LI",
+      "Locations"
+    ],
+    [
+      "LI",
+      "Gallery"
+    ],
+    [
+      "LI",
+      "Blog"
+    ],
+    [
+      "LI",
+      "About"
+    ],
+    [
+      "LI",
+      "Get Free Estimate"
+    ],
+    [
+      "BUTTON",
+      "Get Free Estimate"
+    ],
+    [
+      "LI",
+      "Home"
+    ],
+    [
+      "LI",
+      "Locations"
+    ],
+    [
+      "LI",
+      "Glastonbury, CT"
+    ],
+    [
+      "H1",
+      "Glastonbury"
+    ],
+    [
+      "P",
+      "Roofing repairs, replacements, and demolition for Glastonbury's commercial buildings and professional offices."
+    ],
+    [
+      "BUTTON",
+      "Get Free Estimate"
+    ],
+    [
+      "P",
+      "Glastonbury sits right next to East Hartford, and its professional offices, retail plazas, and commercial buildings along the Main Street and Route 2 corridors are a short drive from our shop."
+    ],
+    [
+      "P",
+      "We inspect low-slope roofs for the problems that don't show from the ground: ponding water, open seams, and soft insulation. Then we give you a straight recommendation and a written price."
+    ],
+    [
+      "P",
+      "For renovations, we also handle selective demolition and asbestos removal so the project can move forward with one contractor."
+    ],
+    [
+      "H2",
+      "Areas We Serve in Glastonbury"
+    ],
+    [
+      "H2",
+      "Planning a Project in Glastonbury?"
+    ],
+    [
+      "P",
+      "Get a free, no-pressure estimate from Argueta Roofing."
+    ],
+    [
+      "BUTTON",
+      "Get Started"
+    ],
+    [
+      "H2",
+      "Need a Roof Inspected or Replaced?"
+    ],
+    [
+      "P",
+      "Free written estimates across Connecticut and New England."
+    ],
+    [
+      "BUTTON",
+      "Get Started"
+    ],
+    [
+      "P",
+      "Argueta Roofing is a roofing and demolition crew based in East Hartford, Connecticut. Flat and low-slope roof installs, repairs, tear-offs, demolition, and asbestos removal across Connecticut and the rest of New England."
+    ],
+    [
+      "H3",
+      "Quick Links"
+    ],
+    [
+      "LI",
+      "Services"
+    ],
+    [
+      "LI",
+      "Locations"
+    ],
+    [
+      "LI",
+      "Gallery"
+    ],
+    [
+      "LI",
+      "Blog"
+    ],
+    [
+      "LI",
+      "About"
+    ],
+    [
+      "H3",
+      "Contact"
+    ],
+    [
+      "LI",
+      "(470) 624-1232"
+    ],
+    [
+      "LI",
+      "arguetaivis3@gmail.com"
+    ],
+    [
+      "P",
+      "Serving Connecticut & New England English · Español"
+    ],
+    [
+      "H3",
+      "Hours"
+    ],
+    [
+      "LI",
+      "Monday – Saturday"
+    ],
+    [
+      "LI",
+      "Sunday: Closed"
+    ],
+    [
+      "LI",
+      "7:00 AM – 7:00 PM"
+    ],
+    [
+      "P",
+      "Licensed & Insured"
+    ],
+    [
+      "P",
+      "© 2026 Argueta Roofing. All rights reserved."
+    ],
+    [
+      "BUTTON",
+      "en"
+    ],
+    [
+      "BUTTON",
+      "es"
+    ],
+    [
+      "LI",
+      "Home"
+    ],
+    [
+      "LI",
+      "Services"
+    ],
+    [
+      "LI",
+      "Locations"
+    ],
+    [
+      "LI",
+      "Gallery"
+    ],
+    [
+      "LI",
+      "Blog"
+    ],
+    [
+      "LI",
+      "About"
+    ],
+    [
+      "LI",
+      "Get Started"
+    ],
+    [
+      "BUTTON",
+      "Get Started"
+    ]
+  ],
+  "forms": [
+    [
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "sl",
+        "placeholder": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "tl",
+        "placeholder": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "query",
+        "placeholder": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "gtrans",
+        "placeholder": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "vote",
+        "placeholder": ""
+      }
+    ]
+  ],
+  "height": 2589
+}

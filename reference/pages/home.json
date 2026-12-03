@@ -1,0 +1,907 @@
+{
+  "title": "Argueta Roofing | Commercial Roofing & Demolition in East Hartford, CT",
+  "meta": {
+    "viewport": "width=device-width, initial-scale=1.0",
+    "description": "Flat and low-slope roofing, tear-offs, demolition, and asbestos removal from East Hartford, CT. Serving Connecticut and New England. Free estimates. Hablamos Español.",
+    "og:type": "website",
+    "og:site_name": "Argueta Roofing",
+    "og:url": "https://argueta-roofing.com/",
+    "og:title": "Argueta Roofing | Commercial Roofing & Demolition in East Hartford, CT",
+    "og:description": "Flat and low-slope roofing, tear-offs, demolition, and asbestos removal from East Hartford, CT. Serving Connecticut and New England. Free estimates. Hablamos Español.",
+    "og:image": "https://argueta-roofing.com/images/og-image.png",
+    "twitter:card": "summary_large_image",
+    "twitter:title": "Argueta Roofing | Commercial Roofing & Demolition in East Hartford, CT",
+    "twitter:description": "Flat and low-slope roofing, tear-offs, demolition, and asbestos removal from East Hartford, CT. Serving Connecticut and New England. Free estimates. Hablamos Español.",
+    "twitter:image": "https://argueta-roofing.com/images/og-image.png"
+  },
+  "ld": [
+    "{\"@context\":\"https://schema.org\",\"@type\":\"LocalBusiness\",\"name\":\"Argueta Roofing\",\"telephone\":\"+1-470-624-1232\",\"url\":\"https://argueta-roofing.com/\",\"image\":\"https://argueta-roofing.com/images/logo.png\",\"areaServed\":[\"East Hartford\",\"Hartford\",\"Manchester\",\"Glastonbury\",\"West Hartford\",\"Windsor\",\"New Haven\",\"New Britain\",\"Waterbury\",\"Middletown\",\"Norwich\",\"Bridgeport\",\"Springfield\",\"Worcester\",\"Providence\",\"Boston\",\"Albany\"],\"priceRange\":\"$$\"}",
+    "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"What kinds of roofs do you work on?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Our focus is flat and low-slope roofing: TPO, EPDM, and PVC single-ply systems, plus repairs, flashings, drains, and rooftop-unit curbs. We also handle full tear-offs down to the deck. Call us about any roof and we'll tell you honestly whether it's a fit.\"}},{\"@type\":\"Question\",\"name\":\"Do you give free estimates?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. We come out, inspect the roof or the structure, and give you a written, itemized estimate at no cost and with no obligation.\"}},{\"@type\":\"Question\",\"name\":\"Should I repair or replace my flat roof?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"It depends on the membrane's age, how much of the insulation is wet, and how many leaks you're chasing. If repairs make sense, we'll say so. If the roof is past saving, we'll show you why with photos from the inspection.\"}},{\"@type\":\"Question\",\"name\":\"How do you handle asbestos?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Older roofing, flooring, siding, and insulation can contain asbestos. We have suspect materials tested before work starts, contain the work area, and remove and dispose of the material following Connecticut and federal rules. Ask us about your building during the estimate.\"}},{\"@type\":\"Question\",\"name\":\"Do you do demolition along with the roofing?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. Interior demolition, tear-outs, and roof deck removal are part of what we do, which means one crew and one schedule when a renovation needs both.\"}},{\"@type\":\"Question\",\"name\":\"How far do you travel?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"We're based in East Hartford and take jobs up to about four hours away: all of Connecticut, plus Massachusetts, Rhode Island, and eastern New York. Not sure about your location? Call (470) 624-1232.\"}},{\"@type\":\"Question\",\"name\":\"¿Hablan español?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí. Our team works in English and Spanish, so you can talk through your project in whichever language you prefer.\"}}]}"
+  ],
+  "links": [
+    "mailto:arguetaivis3@gmail.com",
+    "tel:4706241232",
+    "/",
+    "/services",
+    "/locations",
+    "/gallery",
+    "/blog",
+    "/about",
+    "/services/roofing",
+    "/services/demolition",
+    "/services/asbestos-removal",
+    "https://leafletjs.com",
+    "/locations/east-hartford-ct",
+    "/locations/hartford-ct",
+    "/locations/manchester-ct",
+    "/locations/glastonbury-ct",
+    "/locations/west-hartford-ct",
+    "/locations/windsor-ct",
+    "/locations/new-haven-ct",
+    "/locations/new-britain-ct",
+    "/locations/waterbury-ct",
+    "/locations/middletown-ct",
+    "/locations/norwich-ct",
+    "/locations/bridgeport-ct",
+    "/locations/springfield-ma",
+    "/locations/worcester-ma",
+    "/locations/providence-ri",
+    "/locations/boston-ma",
+    "/locations/albany-ny",
+    "https://translate.google.com"
+  ],
+  "imgs": [
+    {
+      "src": "https://argueta-roofing.com/assets/logo-WJon1MhX.png",
+      "alt": "Argueta Roofing"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981098242-420-189603.jpg?width=1920&quality=75",
+      "alt": "Argueta Roofing crew installing a white single-ply membrane on a commercial roof"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981101604-657-189593.jpg?width=1200&quality=75",
+      "alt": "Roofing / Techos"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981100264-34-189589.jpg?width=1200&quality=75",
+      "alt": "Demolition / Demolición"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981099672-438-189606.jpg?width=1200&quality=75",
+      "alt": "Asbestos Removal / Remoción de Asbesto"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981102872-9-189582.jpg?width=1000&quality=75",
+      "alt": "Argueta Roofing crew in safety vests laying membrane on a commercial roof"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981098786-936-189605.jpg?width=900&quality=75",
+      "alt": "Argueta Roofing project photo 1"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981104692-860-189587.jpg?width=900&quality=75",
+      "alt": "Argueta Roofing project photo 2"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981099679-976-189608.jpg?width=900&quality=75",
+      "alt": "Argueta Roofing project photo 3"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981102798-892-189581.jpg?width=900&quality=75",
+      "alt": "Argueta Roofing project photo 4"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981093683-675-189595.jpg?width=900&quality=75",
+      "alt": "Argueta Roofing project photo 5"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981103529-64-189584.jpg?width=900&quality=75",
+      "alt": "Argueta Roofing project photo 6"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791980984025-363-189607.jpg?width=900&quality=75",
+      "alt": "Argueta Roofing project photo 7"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981102296-928-189580.jpg?width=900&quality=75",
+      "alt": "Argueta Roofing project photo 8"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981093685-875-189597.jpg?width=900&quality=75",
+      "alt": "Argueta Roofing project photo 9"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981104182-23-189586.jpg?width=900&quality=75",
+      "alt": "Argueta Roofing project photo 10"
+    },
+    {
+      "src": "https://b.tile.openstreetmap.org/7/38/47.png",
+      "alt": ""
+    },
+    {
+      "src": "https://a.tile.openstreetmap.org/7/38/46.png",
+      "alt": ""
+    },
+    {
+      "src": "https://a.tile.openstreetmap.org/7/37/47.png",
+      "alt": ""
+    },
+    {
+      "src": "https://c.tile.openstreetmap.org/7/39/47.png",
+      "alt": ""
+    },
+    {
+      "src": "https://c.tile.openstreetmap.org/7/38/48.png",
+      "alt": ""
+    },
+    {
+      "src": "https://c.tile.openstreetmap.org/7/37/46.png",
+      "alt": ""
+    },
+    {
+      "src": "https://b.tile.openstreetmap.org/7/39/46.png",
+      "alt": ""
+    },
+    {
+      "src": "https://b.tile.openstreetmap.org/7/37/48.png",
+      "alt": ""
+    },
+    {
+      "src": "https://a.tile.openstreetmap.org/7/39/48.png",
+      "alt": ""
+    },
+    {
+      "src": "https://c.tile.openstreetmap.org/7/36/47.png",
+      "alt": ""
+    },
+    {
+      "src": "https://a.tile.openstreetmap.org/7/40/47.png",
+      "alt": ""
+    },
+    {
+      "src": "https://b.tile.openstreetmap.org/7/36/46.png",
+      "alt": ""
+    },
+    {
+      "src": "https://c.tile.openstreetmap.org/7/40/46.png",
+      "alt": ""
+    },
+    {
+      "src": "https://a.tile.openstreetmap.org/7/36/48.png",
+      "alt": ""
+    },
+    {
+      "src": "https://b.tile.openstreetmap.org/7/40/48.png",
+      "alt": ""
+    },
+    {
+      "src": "https://b.tile.openstreetmap.org/7/35/47.png",
+      "alt": ""
+    },
+    {
+      "src": "https://b.tile.openstreetmap.org/7/41/47.png",
+      "alt": ""
+    },
+    {
+      "src": "https://a.tile.openstreetmap.org/7/35/46.png",
+      "alt": ""
+    },
+    {
+      "src": "https://a.tile.openstreetmap.org/7/41/46.png",
+      "alt": ""
+    },
+    {
+      "src": "https://c.tile.openstreetmap.org/7/35/48.png",
+      "alt": ""
+    },
+    {
+      "src": "https://c.tile.openstreetmap.org/7/41/48.png",
+      "alt": ""
+    },
+    {
+      "src": "https://www.gstatic.com/images/branding/googlelogo/1x/googlelogo_color_42x16dp.png",
+      "alt": "Google Translate"
+    },
+    {
+      "src": "https://fonts.gstatic.com/s/i/productlogos/translate/v14/24px.svg",
+      "alt": ""
+    }
+  ],
+  "bgs": [
+    "url(\"https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981101166-296-189591.jpg?width=1920&quality=75\")",
+    "url(\"https://www.gstatic.com/images/branding/product/2x/translate_24dp.png\")"
+  ],
+  "videos": [],
+  "fonts": [
+    [
+      "Inter 600 14px",
+      51
+    ],
+    [
+      "Inter 400 14px",
+      18
+    ],
+    [
+      "Inter 700 11px",
+      13
+    ],
+    [
+      "Poppins 700 24px",
+      13
+    ],
+    [
+      "Inter 600 12px",
+      13
+    ],
+    [
+      "Inter 600 11px",
+      11
+    ],
+    [
+      "Poppins 700 14px",
+      11
+    ],
+    [
+      "Inter 400 15px",
+      10
+    ],
+    [
+      "Inter 700 14px",
+      7
+    ],
+    [
+      "Poppins 600 18px",
+      7
+    ],
+    [
+      "Poppins 400 15px",
+      6
+    ],
+    [
+      "Inter 400 18px",
+      6
+    ],
+    [
+      "Poppins 700 30px",
+      6
+    ],
+    [
+      "Poppins 700 44px",
+      6
+    ],
+    [
+      "Poppins 400 18px",
+      6
+    ]
+  ],
+  "colors": [
+    [
+      "rgb(15, 28, 46)",
+      61
+    ],
+    [
+      "rgb(87, 99, 117)",
+      36
+    ],
+    [
+      "rgb(255, 255, 255)",
+      31
+    ],
+    [
+      "rgb(208, 27, 39)",
+      30
+    ],
+    [
+      "rgba(255, 255, 255, 0.85)",
+      17
+    ],
+    [
+      "rgba(255, 255, 255, 0.75)",
+      10
+    ],
+    [
+      "rgba(255, 255, 255, 0.9)",
+      10
+    ],
+    [
+      "rgba(255, 255, 255, 0.6)",
+      9
+    ],
+    [
+      "rgba(255, 255, 255, 0.8)",
+      9
+    ],
+    [
+      "rgba(87, 99, 117, 0.4)",
+      6
+    ],
+    [
+      "rgba(15, 28, 46, 0.8)",
+      6
+    ],
+    [
+      "rgb(100, 183, 247)",
+      5
+    ],
+    [
+      "rgba(15, 28, 46, 0.85)",
+      5
+    ],
+    [
+      "rgba(15, 28, 46, 0.05)",
+      4
+    ],
+    [
+      "rgba(255, 255, 255, 0.92)",
+      4
+    ]
+  ],
+  "bgColors": [
+    [
+      "rgb(255, 255, 255)",
+      39
+    ],
+    [
+      "rgb(100, 183, 247)",
+      35
+    ],
+    [
+      "rgb(249, 250, 251)",
+      27
+    ],
+    [
+      "rgb(208, 27, 39)",
+      18
+    ],
+    [
+      "rgb(231, 234, 238)",
+      13
+    ],
+    [
+      "rgba(208, 27, 39, 0.1)",
+      10
+    ],
+    [
+      "rgba(255, 255, 255, 0.92)",
+      4
+    ],
+    [
+      "rgba(249, 250, 251, 0.6)",
+      4
+    ],
+    [
+      "rgba(255, 255, 255, 0.95)",
+      4
+    ],
+    [
+      "rgb(10, 44, 92)",
+      3
+    ],
+    [
+      "rgba(255, 255, 255, 0.05)",
+      2
+    ],
+    [
+      "rgb(5, 23, 51)",
+      2
+    ],
+    [
+      "rgba(100, 183, 247, 0.15)",
+      1
+    ],
+    [
+      "rgba(231, 234, 238, 0.4)",
+      1
+    ],
+    [
+      "rgb(219, 223, 230)",
+      1
+    ]
+  ],
+  "blocks": [
+    [
+      "BUTTON",
+      "EN"
+    ],
+    [
+      "BUTTON",
+      "ES"
+    ],
+    [
+      "LI",
+      "Home"
+    ],
+    [
+      "LI",
+      "Services"
+    ],
+    [
+      "LI",
+      "Locations"
+    ],
+    [
+      "LI",
+      "Gallery"
+    ],
+    [
+      "LI",
+      "Blog"
+    ],
+    [
+      "LI",
+      "About"
+    ],
+    [
+      "LI",
+      "Get Free Estimate"
+    ],
+    [
+      "BUTTON",
+      "Get Free Estimate"
+    ],
+    [
+      "H1",
+      "Commercial roofs built to hold for decades"
+    ],
+    [
+      "P",
+      "Argueta Roofing installs and repairs flat and low-slope roofs, handles full tear-offs and demolition, and removes asbestos-containing materials, with a crew that picks up the phone six days a week across Connecticut and New England."
+    ],
+    [
+      "BUTTON",
+      "Get Free Estimate"
+    ],
+    [
+      "H2",
+      "Request Your Free Estimate"
+    ],
+    [
+      "P",
+      "Free on-site estimates · English & Spanish · No obligation."
+    ],
+    [
+      "H2",
+      "Three services, one accountable crew"
+    ],
+    [
+      "P",
+      "Roofing, demolition, and asbestos removal often show up on the same job. We handle all three ourselves, so the tear-off, the cleanup, and the new roof run on one schedule with one point of contact."
+    ],
+    [
+      "H3",
+      "Roofing / Techos"
+    ],
+    [
+      "P",
+      "Flat and low-slope roof replacement, installation, and repair: TPO, EPDM, and PVC"
+    ],
+    [
+      "H3",
+      "Demolition / Demolición"
+    ],
+    [
+      "P",
+      "Roof tear-offs, interior demolition, and selective tear-outs with full debris removal"
+    ],
+    [
+      "H3",
+      "Asbestos Removal / Remoción de Asbesto"
+    ],
+    [
+      "P",
+      "Testing coordination, containment, removal, and disposal of asbestos-containing materials"
+    ],
+    [
+      "BUTTON",
+      "Get Free Estimate"
+    ],
+    [
+      "H2",
+      "Built on the roof. Run like a business."
+    ],
+    [
+      "P",
+      "Six habits that shape every job we take on, from the first roof walk to the last seam check."
+    ],
+    [
+      "BUTTON",
+      "Get Free Estimate"
+    ],
+    [
+      "H3",
+      "Tear-off to final seam"
+    ],
+    [
+      "P",
+      "We remove the old roof, fix the deck, and install the new system ourselves. No handoffs between three different companies."
+    ],
+    [
+      "H3",
+      "Written scope, written price"
+    ],
+    [
+      "P",
+      "You get the square footage, the system, the details, and the price on paper before anyone climbs the ladder."
+    ],
+    [
+      "H3",
+      "Safety on every roof"
+    ],
+    [
+      "P",
+      "Warning lines, flagged edges, and protected rooftop units are set up before work starts, not after someone asks."
+    ],
+    [
+      "H3",
+      "English and Spanish"
+    ],
+    [
+      "P",
+      "Owners, property managers, and crews all get clear answers in the language they're most comfortable with."
+    ],
+    [
+      "H3",
+      "We travel for the work"
+    ],
+    [
+      "P",
+      "Based in East Hartford, we take jobs up to four hours out: all of Connecticut, Massachusetts, Rhode Island, and eastern New York."
+    ],
+    [
+      "H3",
+      "Walkthrough before we leave"
+    ],
+    [
+      "P",
+      "We walk the roof with you at the end: seams, flashings, drains, and curbs checked, and the site left clean."
+    ],
+    [
+      "H2",
+      "From roof walk to final walkthrough"
+    ],
+    [
+      "P",
+      "A four-step process, so you always know what happens next and who is responsible for it."
+    ],
+    [
+      "BUTTON",
+      "Get Free Estimate"
+    ],
+    [
+      "H3",
+      "Call or send the form"
+    ],
+    [
+      "P",
+      "Tell us the address, roof size if you know it, and what's going on: leaks, a full replacement, or a building coming down."
+    ],
+    [
+      "H3",
+      "On-site inspection"
+    ],
+    [
+      "P",
+      "We walk the roof or the structure, measure, check the deck and drains, and note anything that changes the scope."
+    ],
+    [
+      "H3",
+      "Written estimate"
+    ],
+    [
+      "P",
+      "An itemized estimate with the system or method, the schedule, and the price. Free, and no pressure to sign."
+    ],
+    [
+      "H3",
+      "The work, then the walk"
+    ],
+    [
+      "P",
+      "Our crew does the job on the agreed schedule, cleans the site, and walks it with you before we call it done."
+    ],
+    [
+      "H2",
+      "Straight from our job sites"
+    ],
+    [
+      "P",
+      "Real photos from roofs we've torn off, rebuilt, and finished. Drag through, or open the full gallery."
+    ],
+    [
+      "H2",
+      "We stand behind every seam we weld."
+    ],
+    [
+      "P",
+      "A roof is only as good as its details: the flashings, the drains, the curbs, the edges. We take the time to get those right, we tell you plainly what we found, and if something we installed isn't right, we come back and fix it."
+    ],
+    [
+      "H2",
+      "What our clients say"
+    ],
+    [
+      "H2",
+      "Let's look at your roof"
+    ],
+    [
+      "P",
+      "Send the address and a few details. We'll schedule an on-site inspection and get you a written estimate."
+    ],
+    [
+      "BUTTON",
+      "Get Free Estimate"
+    ],
+    [
+      "LI",
+      "FREE WRITTEN ESTIMATES"
+    ],
+    [
+      "LI",
+      "ENGLISH & SPANISH"
+    ],
+    [
+      "LI",
+      "MON–SAT, 7 AM – 7 PM"
+    ],
+    [
+      "H2",
+      "Areas we serve"
+    ],
+    [
+      "P",
+      "Based in East Hartford, Connecticut, with crews traveling up to four hours for commercial roofing, demolition, and asbestos work."
+    ],
+    [
+      "BUTTON",
+      "Get Free Estimate"
+    ],
+    [
+      "P",
+      "East Hartford, CT"
+    ],
+    [
+      "P",
+      "Home base · Fastest scheduling"
+    ],
+    [
+      "P",
+      "GREATER HARTFORD"
+    ],
+    [
+      "P",
+      "ACROSS CONNECTICUT"
+    ],
+    [
+      "P",
+      "NEW ENGLAND & NEW YORK"
+    ],
+    [
+      "H2",
+      "Frequently asked questions"
+    ],
+    [
+      "H3",
+      "What kinds of roofs do you work on?"
+    ],
+    [
+      "BUTTON",
+      "What kinds of roofs do you work on?"
+    ],
+    [
+      "H3",
+      "Do you give free estimates?"
+    ],
+    [
+      "BUTTON",
+      "Do you give free estimates?"
+    ],
+    [
+      "H3",
+      "Should I repair or replace my flat roof?"
+    ],
+    [
+      "BUTTON",
+      "Should I repair or replace my flat roof?"
+    ],
+    [
+      "H3",
+      "How do you handle asbestos?"
+    ],
+    [
+      "BUTTON",
+      "How do you handle asbestos?"
+    ],
+    [
+      "H3",
+      "Do you do demolition along with the roofing?"
+    ],
+    [
+      "BUTTON",
+      "Do you do demolition along with the roofing?"
+    ],
+    [
+      "H3",
+      "How far do you travel?"
+    ],
+    [
+      "BUTTON",
+      "How far do you travel?"
+    ],
+    [
+      "H3",
+      "¿Hablan español?"
+    ],
+    [
+      "BUTTON",
+      "¿Hablan español?"
+    ],
+    [
+      "H2",
+      "Need a Roof Inspected or Replaced?"
+    ],
+    [
+      "P",
+      "Free written estimates across Connecticut and New England."
+    ],
+    [
+      "BUTTON",
+      "Get Started"
+    ],
+    [
+      "P",
+      "Argueta Roofing is a roofing and demolition crew based in East Hartford, Connecticut. Flat and low-slope roof installs, repairs, tear-offs, demolition, and asbestos removal across Connecticut and the rest of New England."
+    ],
+    [
+      "H3",
+      "Quick Links"
+    ],
+    [
+      "LI",
+      "Services"
+    ],
+    [
+      "LI",
+      "Locations"
+    ],
+    [
+      "LI",
+      "Gallery"
+    ],
+    [
+      "LI",
+      "Blog"
+    ],
+    [
+      "LI",
+      "About"
+    ],
+    [
+      "H3",
+      "Contact"
+    ],
+    [
+      "LI",
+      "(470) 624-1232"
+    ],
+    [
+      "LI",
+      "arguetaivis3@gmail.com"
+    ],
+    [
+      "P",
+      "Serving Connecticut & New England English · Español"
+    ],
+    [
+      "H3",
+      "Hours"
+    ],
+    [
+      "LI",
+      "Monday – Saturday"
+    ],
+    [
+      "LI",
+      "Sunday: Closed"
+    ],
+    [
+      "LI",
+      "7:00 AM – 7:00 PM"
+    ],
+    [
+      "P",
+      "Licensed & Insured"
+    ],
+    [
+      "P",
+      "© 2026 Argueta Roofing. All rights reserved."
+    ],
+    [
+      "BUTTON",
+      "en"
+    ],
+    [
+      "BUTTON",
+      "es"
+    ],
+    [
+      "LI",
+      "Home"
+    ],
+    [
+      "LI",
+      "Services"
+    ],
+    [
+      "LI",
+      "Locations"
+    ],
+    [
+      "LI",
+      "Gallery"
+    ],
+    [
+      "LI",
+      "Blog"
+    ],
+    [
+      "LI",
+      "About"
+    ],
+    [
+      "LI",
+      "Get Started"
+    ],
+    [
+      "BUTTON",
+      "Get Started"
+    ],
+    [
+      "H2",
+      "Roof leaking or past its prime?"
+    ],
+    [
+      "P",
+      "Get a free on-site inspection and a written estimate from Argueta Roofing. Hablamos Español."
+    ],
+    [
+      "BUTTON",
+      "Get Free Estimate"
+    ]
+  ],
+  "forms": [
+    [
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "sl",
+        "placeholder": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "tl",
+        "placeholder": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "query",
+        "placeholder": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "gtrans",
+        "placeholder": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "vote",
+        "placeholder": ""
+      }
+    ]
+  ],
+  "height": 9953
+}

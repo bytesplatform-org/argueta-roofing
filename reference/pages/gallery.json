@@ -1,0 +1,562 @@
+{
+  "title": "Project Gallery | Argueta Roofing",
+  "meta": {
+    "viewport": "width=device-width, initial-scale=1.0",
+    "description": "Real photos of commercial roofing, tear-offs, and membrane installs by Argueta Roofing across Connecticut and New England.",
+    "og:type": "website",
+    "og:site_name": "Argueta Roofing",
+    "og:url": "https://argueta-roofing.com/gallery",
+    "og:title": "Project Gallery | Argueta Roofing",
+    "og:description": "Real photos of commercial roofing, tear-offs, and membrane installs by Argueta Roofing across Connecticut and New England.",
+    "og:image": "https://argueta-roofing.com/images/og-image.png",
+    "twitter:card": "summary_large_image",
+    "twitter:title": "Project Gallery | Argueta Roofing",
+    "twitter:description": "Real photos of commercial roofing, tear-offs, and membrane installs by Argueta Roofing across Connecticut and New England.",
+    "twitter:image": "https://argueta-roofing.com/images/og-image.png"
+  },
+  "ld": [],
+  "links": [
+    "mailto:arguetaivis3@gmail.com",
+    "tel:4706241232",
+    "/",
+    "/services",
+    "/locations",
+    "/gallery",
+    "/blog",
+    "/about",
+    "https://translate.google.com"
+  ],
+  "imgs": [
+    {
+      "src": "https://argueta-roofing.com/assets/logo-WJon1MhX.png",
+      "alt": "Argueta Roofing"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981096649-400-189598.jpg?width=1920&quality=75",
+      "alt": "Project gallery — Argueta Roofing"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981098786-936-189605.jpg?width=480&height=480&resize=cover&quality=50",
+      "alt": "Argueta Roofing project photo 1"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981104692-860-189587.jpg?width=480&height=480&resize=cover&quality=50",
+      "alt": "Argueta Roofing project photo 2"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981099679-976-189608.jpg?width=480&height=480&resize=cover&quality=50",
+      "alt": "Argueta Roofing project photo 3"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981102798-892-189581.jpg?width=480&height=480&resize=cover&quality=50",
+      "alt": "Argueta Roofing project photo 4"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981093683-675-189595.jpg?width=480&height=480&resize=cover&quality=50",
+      "alt": "Argueta Roofing project photo 5"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981103529-64-189584.jpg?width=480&height=480&resize=cover&quality=50",
+      "alt": "Argueta Roofing project photo 6"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791980984025-363-189607.jpg?width=480&height=480&resize=cover&quality=50",
+      "alt": "Argueta Roofing project photo 7"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981102296-928-189580.jpg?width=480&height=480&resize=cover&quality=50",
+      "alt": "Argueta Roofing project photo 8"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981093685-875-189597.jpg?width=480&height=480&resize=cover&quality=50",
+      "alt": "Argueta Roofing project photo 9"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981104182-23-189586.jpg?width=480&height=480&resize=cover&quality=50",
+      "alt": "Argueta Roofing project photo 10"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981101604-657-189593.jpg?width=480&height=480&resize=cover&quality=50",
+      "alt": "Argueta Roofing project photo 11"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981098242-420-189603.jpg?width=480&height=480&resize=cover&quality=50",
+      "alt": "Argueta Roofing project photo 12"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981100264-34-189589.jpg?width=480&height=480&resize=cover&quality=50",
+      "alt": "Argueta Roofing project photo 13"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981099672-438-189606.jpg?width=480&height=480&resize=cover&quality=50",
+      "alt": "Argueta Roofing project photo 14"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981102872-9-189582.jpg?width=480&height=480&resize=cover&quality=50",
+      "alt": "Argueta Roofing project photo 15"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981101166-296-189591.jpg?width=480&height=480&resize=cover&quality=50",
+      "alt": "Argueta Roofing project photo 16"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981101220-502-189592.jpg?width=480&height=480&resize=cover&quality=50",
+      "alt": "Argueta Roofing project photo 17"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981100368-755-189590.jpg?width=480&height=480&resize=cover&quality=50",
+      "alt": "Argueta Roofing project photo 18"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981098412-737-189604.jpg?width=480&height=480&resize=cover&quality=50",
+      "alt": "Argueta Roofing project photo 19"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981098174-697-189602.jpg?width=480&height=480&resize=cover&quality=50",
+      "alt": "Argueta Roofing project photo 20"
+    },
+    {
+      "src": "https://www.gstatic.com/images/branding/googlelogo/1x/googlelogo_color_42x16dp.png",
+      "alt": "Google Translate"
+    },
+    {
+      "src": "https://fonts.gstatic.com/s/i/productlogos/translate/v14/24px.svg",
+      "alt": ""
+    }
+  ],
+  "bgs": [
+    "url(\"https://www.gstatic.com/images/branding/product/2x/translate_24dp.png\")"
+  ],
+  "videos": [],
+  "fonts": [
+    [
+      "Inter 400 14px",
+      16
+    ],
+    [
+      "Inter 600 14px",
+      12
+    ],
+    [
+      "Poppins 400 15px",
+      6
+    ],
+    [
+      "Poppins 400 18px",
+      6
+    ],
+    [
+      "Inter 700 11px",
+      5
+    ],
+    [
+      "Inter 400 12px",
+      4
+    ],
+    [
+      "Poppins 700 18px",
+      3
+    ],
+    [
+      "Poppins 700 30px",
+      2
+    ],
+    [
+      "Inter 700 14px",
+      2
+    ],
+    [
+      "arial 400 13.3333px",
+      2
+    ],
+    [
+      "Poppins 700 72px",
+      1
+    ],
+    [
+      "Inter 400 18.72px",
+      1
+    ],
+    [
+      "Inter 600 12px",
+      1
+    ],
+    [
+      "Inter 400 16px",
+      1
+    ],
+    [
+      "arial 400 11px",
+      1
+    ]
+  ],
+  "colors": [
+    [
+      "rgb(255, 255, 255)",
+      14
+    ],
+    [
+      "rgba(255, 255, 255, 0.8)",
+      10
+    ],
+    [
+      "rgba(255, 255, 255, 0.75)",
+      6
+    ],
+    [
+      "rgba(15, 28, 46, 0.8)",
+      6
+    ],
+    [
+      "rgba(15, 28, 46, 0.85)",
+      5
+    ],
+    [
+      "rgb(15, 28, 46)",
+      4
+    ],
+    [
+      "rgb(87, 99, 117)",
+      3
+    ],
+    [
+      "rgb(102, 102, 102)",
+      3
+    ],
+    [
+      "rgba(255, 255, 255, 0.65)",
+      2
+    ],
+    [
+      "rgba(255, 255, 255, 0.6)",
+      2
+    ],
+    [
+      "rgb(10, 44, 92)",
+      1
+    ],
+    [
+      "rgba(255, 255, 255, 0.7)",
+      1
+    ],
+    [
+      "rgb(100, 183, 247)",
+      1
+    ],
+    [
+      "rgb(208, 27, 39)",
+      1
+    ],
+    [
+      "rgba(255, 255, 255, 0.9)",
+      1
+    ]
+  ],
+  "bgColors": [
+    [
+      "rgb(231, 234, 238)",
+      20
+    ],
+    [
+      "rgba(10, 44, 92, 0)",
+      20
+    ],
+    [
+      "rgb(255, 255, 255)",
+      11
+    ],
+    [
+      "rgb(208, 27, 39)",
+      7
+    ],
+    [
+      "rgb(10, 44, 92)",
+      2
+    ],
+    [
+      "rgb(100, 183, 247)",
+      2
+    ],
+    [
+      "rgba(255, 255, 255, 0.1)",
+      2
+    ],
+    [
+      "rgb(249, 250, 251)",
+      1
+    ],
+    [
+      "rgba(255, 255, 255, 0.05)",
+      1
+    ],
+    [
+      "rgba(100, 183, 247, 0.15)",
+      1
+    ],
+    [
+      "rgba(255, 255, 255, 0.92)",
+      1
+    ],
+    [
+      "rgba(208, 27, 39, 0.1)",
+      1
+    ],
+    [
+      "rgba(208, 27, 39, 0.2)",
+      1
+    ],
+    [
+      "rgba(0, 0, 0, 0.5)",
+      1
+    ],
+    [
+      "rgba(231, 234, 238, 0.6)",
+      1
+    ]
+  ],
+  "blocks": [
+    [
+      "BUTTON",
+      "EN"
+    ],
+    [
+      "BUTTON",
+      "ES"
+    ],
+    [
+      "LI",
+      "Home"
+    ],
+    [
+      "LI",
+      "Services"
+    ],
+    [
+      "LI",
+      "Locations"
+    ],
+    [
+      "LI",
+      "Gallery"
+    ],
+    [
+      "LI",
+      "Blog"
+    ],
+    [
+      "LI",
+      "About"
+    ],
+    [
+      "LI",
+      "Get Free Estimate"
+    ],
+    [
+      "BUTTON",
+      "Get Free Estimate"
+    ],
+    [
+      "LI",
+      "Home"
+    ],
+    [
+      "LI",
+      "Gallery"
+    ],
+    [
+      "H1",
+      "Our Work"
+    ],
+    [
+      "P",
+      "Real photos from our roofing and tear-off job sites."
+    ],
+    [
+      "BUTTON",
+      "Get Free Estimate"
+    ],
+    [
+      "P",
+      "Showing 1–20 of 29 project photos"
+    ],
+    [
+      "P",
+      "PAGE 1 OF 2"
+    ],
+    [
+      "BUTTON",
+      "1"
+    ],
+    [
+      "BUTTON",
+      "2"
+    ],
+    [
+      "H2",
+      "Like what you see?"
+    ],
+    [
+      "P",
+      "Get a free estimate for your own project."
+    ],
+    [
+      "BUTTON",
+      "Get Free Estimate"
+    ],
+    [
+      "H2",
+      "Need a Roof Inspected or Replaced?"
+    ],
+    [
+      "P",
+      "Free written estimates across Connecticut and New England."
+    ],
+    [
+      "BUTTON",
+      "Get Started"
+    ],
+    [
+      "P",
+      "Argueta Roofing is a roofing and demolition crew based in East Hartford, Connecticut. Flat and low-slope roof installs, repairs, tear-offs, demolition, and asbestos removal across Connecticut and the rest of New England."
+    ],
+    [
+      "H3",
+      "Quick Links"
+    ],
+    [
+      "LI",
+      "Services"
+    ],
+    [
+      "LI",
+      "Locations"
+    ],
+    [
+      "LI",
+      "Gallery"
+    ],
+    [
+      "LI",
+      "Blog"
+    ],
+    [
+      "LI",
+      "About"
+    ],
+    [
+      "H3",
+      "Contact"
+    ],
+    [
+      "LI",
+      "(470) 624-1232"
+    ],
+    [
+      "LI",
+      "arguetaivis3@gmail.com"
+    ],
+    [
+      "P",
+      "Serving Connecticut & New England English · Español"
+    ],
+    [
+      "H3",
+      "Hours"
+    ],
+    [
+      "LI",
+      "Monday – Saturday"
+    ],
+    [
+      "LI",
+      "Sunday: Closed"
+    ],
+    [
+      "LI",
+      "7:00 AM – 7:00 PM"
+    ],
+    [
+      "P",
+      "Licensed & Insured"
+    ],
+    [
+      "P",
+      "© 2026 Argueta Roofing. All rights reserved."
+    ],
+    [
+      "BUTTON",
+      "en"
+    ],
+    [
+      "BUTTON",
+      "es"
+    ],
+    [
+      "LI",
+      "Home"
+    ],
+    [
+      "LI",
+      "Services"
+    ],
+    [
+      "LI",
+      "Locations"
+    ],
+    [
+      "LI",
+      "Gallery"
+    ],
+    [
+      "LI",
+      "Blog"
+    ],
+    [
+      "LI",
+      "About"
+    ],
+    [
+      "LI",
+      "Get Started"
+    ],
+    [
+      "BUTTON",
+      "Get Started"
+    ]
+  ],
+  "forms": [
+    [
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "sl",
+        "placeholder": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "tl",
+        "placeholder": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "query",
+        "placeholder": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "gtrans",
+        "placeholder": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "vote",
+        "placeholder": ""
+      }
+    ]
+  ],
+  "height": 3550
+}

@@ -1,0 +1,497 @@
+{
+  "title": "Roofing, Demolition & Asbestos Removal | Argueta Roofing",
+  "meta": {
+    "viewport": "width=device-width, initial-scale=1.0",
+    "description": "Flat and low-slope roofing, demolition, and asbestos removal from East Hartford, CT, serving Connecticut and New England. Free written estimates.",
+    "og:type": "website",
+    "og:site_name": "Argueta Roofing",
+    "og:url": "https://argueta-roofing.com/services",
+    "og:title": "Roofing, Demolition & Asbestos Removal | Argueta Roofing",
+    "og:description": "Flat and low-slope roofing, demolition, and asbestos removal from East Hartford, CT, serving Connecticut and New England. Free written estimates.",
+    "og:image": "https://argueta-roofing.com/images/og-image.png",
+    "twitter:card": "summary_large_image",
+    "twitter:title": "Roofing, Demolition & Asbestos Removal | Argueta Roofing",
+    "twitter:description": "Flat and low-slope roofing, demolition, and asbestos removal from East Hartford, CT, serving Connecticut and New England. Free written estimates.",
+    "twitter:image": "https://argueta-roofing.com/images/og-image.png"
+  },
+  "ld": [],
+  "links": [
+    "mailto:arguetaivis3@gmail.com",
+    "tel:4706241232",
+    "/",
+    "/services",
+    "/locations",
+    "/gallery",
+    "/blog",
+    "/about",
+    "/services/roofing",
+    "/services/demolition",
+    "/services/asbestos-removal",
+    "https://translate.google.com"
+  ],
+  "imgs": [
+    {
+      "src": "https://argueta-roofing.com/assets/logo-WJon1MhX.png",
+      "alt": "Argueta Roofing"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981096799-159-189600.jpg?width=1920&quality=75",
+      "alt": "Argueta Roofing services"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981101604-657-189593.jpg?width=1200&quality=75",
+      "alt": "Roofing / Techos"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981100264-34-189589.jpg?width=1200&quality=75",
+      "alt": "Demolition / Demolición"
+    },
+    {
+      "src": "https://sbdjxsxpkgngbkdabugx.supabase.co/storage/v1/render/image/public/client-media/argueta-roofing/images/1791981099672-438-189606.jpg?width=1200&quality=75",
+      "alt": "Asbestos Removal / Remoción de Asbesto"
+    },
+    {
+      "src": "https://www.gstatic.com/images/branding/googlelogo/1x/googlelogo_color_42x16dp.png",
+      "alt": "Google Translate"
+    },
+    {
+      "src": "https://fonts.gstatic.com/s/i/productlogos/translate/v14/24px.svg",
+      "alt": ""
+    }
+  ],
+  "bgs": [
+    "url(\"https://www.gstatic.com/images/branding/product/2x/translate_24dp.png\")"
+  ],
+  "videos": [],
+  "fonts": [
+    [
+      "Inter 400 14px",
+      18
+    ],
+    [
+      "Inter 600 14px",
+      11
+    ],
+    [
+      "Poppins 400 15px",
+      6
+    ],
+    [
+      "Poppins 400 18px",
+      6
+    ],
+    [
+      "Inter 700 11px",
+      5
+    ],
+    [
+      "Inter 400 12px",
+      4
+    ],
+    [
+      "Inter 600 11px",
+      3
+    ],
+    [
+      "Poppins 700 24px",
+      3
+    ],
+    [
+      "Poppins 700 18px",
+      3
+    ],
+    [
+      "Inter 700 14px",
+      2
+    ],
+    [
+      "arial 400 13.3333px",
+      2
+    ],
+    [
+      "Poppins 700 72px",
+      1
+    ],
+    [
+      "Inter 400 18.72px",
+      1
+    ],
+    [
+      "Poppins 700 30px",
+      1
+    ],
+    [
+      "arial 400 11px",
+      1
+    ]
+  ],
+  "colors": [
+    [
+      "rgb(255, 255, 255)",
+      13
+    ],
+    [
+      "rgba(255, 255, 255, 0.8)",
+      10
+    ],
+    [
+      "rgb(15, 28, 46)",
+      6
+    ],
+    [
+      "rgba(255, 255, 255, 0.75)",
+      6
+    ],
+    [
+      "rgba(15, 28, 46, 0.8)",
+      6
+    ],
+    [
+      "rgba(15, 28, 46, 0.85)",
+      5
+    ],
+    [
+      "rgb(208, 27, 39)",
+      4
+    ],
+    [
+      "rgb(87, 99, 117)",
+      3
+    ],
+    [
+      "rgb(102, 102, 102)",
+      3
+    ],
+    [
+      "rgba(255, 255, 255, 0.65)",
+      2
+    ],
+    [
+      "rgba(255, 255, 255, 0.6)",
+      2
+    ],
+    [
+      "rgb(10, 44, 92)",
+      1
+    ],
+    [
+      "rgba(255, 255, 255, 0.7)",
+      1
+    ],
+    [
+      "rgb(100, 183, 247)",
+      1
+    ],
+    [
+      "rgba(255, 255, 255, 0.9)",
+      1
+    ]
+  ],
+  "bgColors": [
+    [
+      "rgb(255, 255, 255)",
+      14
+    ],
+    [
+      "rgb(208, 27, 39)",
+      6
+    ],
+    [
+      "rgba(255, 255, 255, 0.92)",
+      4
+    ],
+    [
+      "rgb(231, 234, 238)",
+      3
+    ],
+    [
+      "rgba(255, 255, 255, 0.95)",
+      3
+    ],
+    [
+      "rgb(249, 250, 251)",
+      2
+    ],
+    [
+      "rgb(10, 44, 92)",
+      2
+    ],
+    [
+      "rgb(100, 183, 247)",
+      2
+    ],
+    [
+      "rgba(255, 255, 255, 0.1)",
+      2
+    ],
+    [
+      "rgba(255, 255, 255, 0.05)",
+      1
+    ],
+    [
+      "rgba(100, 183, 247, 0.15)",
+      1
+    ],
+    [
+      "rgba(208, 27, 39, 0.1)",
+      1
+    ],
+    [
+      "rgba(208, 27, 39, 0.2)",
+      1
+    ],
+    [
+      "rgba(0, 0, 0, 0.5)",
+      1
+    ],
+    [
+      "rgba(231, 234, 238, 0.6)",
+      1
+    ]
+  ],
+  "blocks": [
+    [
+      "BUTTON",
+      "EN"
+    ],
+    [
+      "BUTTON",
+      "ES"
+    ],
+    [
+      "LI",
+      "Home"
+    ],
+    [
+      "LI",
+      "Services"
+    ],
+    [
+      "LI",
+      "Locations"
+    ],
+    [
+      "LI",
+      "Gallery"
+    ],
+    [
+      "LI",
+      "Blog"
+    ],
+    [
+      "LI",
+      "About"
+    ],
+    [
+      "LI",
+      "Get Free Estimate"
+    ],
+    [
+      "BUTTON",
+      "Get Free Estimate"
+    ],
+    [
+      "LI",
+      "Home"
+    ],
+    [
+      "LI",
+      "Services"
+    ],
+    [
+      "H1",
+      "Our Services"
+    ],
+    [
+      "P",
+      "Roof installs and repairs, full tear-offs, demolition, and asbestos removal, handled by one crew on one schedule."
+    ],
+    [
+      "BUTTON",
+      "Get Free Estimate"
+    ],
+    [
+      "H2",
+      "Roofing / Techos"
+    ],
+    [
+      "P",
+      "Flat and low-slope roof replacement, installation, and repair: TPO, EPDM, and PVC"
+    ],
+    [
+      "H2",
+      "Demolition / Demolición"
+    ],
+    [
+      "P",
+      "Roof tear-offs, interior demolition, and selective tear-outs with full debris removal"
+    ],
+    [
+      "H2",
+      "Asbestos Removal / Remoción de Asbesto"
+    ],
+    [
+      "P",
+      "Testing coordination, containment, removal, and disposal of asbestos-containing materials"
+    ],
+    [
+      "BUTTON",
+      "Get Free Estimate"
+    ],
+    [
+      "H2",
+      "Need a Roof Inspected or Replaced?"
+    ],
+    [
+      "P",
+      "Free written estimates across Connecticut and New England."
+    ],
+    [
+      "BUTTON",
+      "Get Started"
+    ],
+    [
+      "P",
+      "Argueta Roofing is a roofing and demolition crew based in East Hartford, Connecticut. Flat and low-slope roof installs, repairs, tear-offs, demolition, and asbestos removal across Connecticut and the rest of New England."
+    ],
+    [
+      "H3",
+      "Quick Links"
+    ],
+    [
+      "LI",
+      "Services"
+    ],
+    [
+      "LI",
+      "Locations"
+    ],
+    [
+      "LI",
+      "Gallery"
+    ],
+    [
+      "LI",
+      "Blog"
+    ],
+    [
+      "LI",
+      "About"
+    ],
+    [
+      "H3",
+      "Contact"
+    ],
+    [
+      "LI",
+      "(470) 624-1232"
+    ],
+    [
+      "LI",
+      "arguetaivis3@gmail.com"
+    ],
+    [
+      "P",
+      "Serving Connecticut & New England English · Español"
+    ],
+    [
+      "H3",
+      "Hours"
+    ],
+    [
+      "LI",
+      "Monday – Saturday"
+    ],
+    [
+      "LI",
+      "Sunday: Closed"
+    ],
+    [
+      "LI",
+      "7:00 AM – 7:00 PM"
+    ],
+    [
+      "P",
+      "Licensed & Insured"
+    ],
+    [
+      "P",
+      "© 2026 Argueta Roofing. All rights reserved."
+    ],
+    [
+      "BUTTON",
+      "en"
+    ],
+    [
+      "BUTTON",
+      "es"
+    ],
+    [
+      "LI",
+      "Home"
+    ],
+    [
+      "LI",
+      "Services"
+    ],
+    [
+      "LI",
+      "Locations"
+    ],
+    [
+      "LI",
+      "Gallery"
+    ],
+    [
+      "LI",
+      "Blog"
+    ],
+    [
+      "LI",
+      "About"
+    ],
+    [
+      "LI",
+      "Get Started"
+    ],
+    [
+      "BUTTON",
+      "Get Started"
+    ]
+  ],
+  "forms": [
+    [
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "sl",
+        "placeholder": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "tl",
+        "placeholder": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "query",
+        "placeholder": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "gtrans",
+        "placeholder": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "name": "vote",
+        "placeholder": ""
+      }
+    ]
+  ],
+  "height": 2197
+}
