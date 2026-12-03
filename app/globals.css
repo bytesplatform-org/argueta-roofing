@@ -725,7 +725,7 @@ main,
   line-height: 0.95;
   letter-spacing: -0.03em;
 }
-.svc-item h3 span {
+.svc-item h3 .svc-es {
   display: block;
   color: var(--ink-3);
   font-weight: 400;
@@ -736,17 +736,56 @@ main,
 .svc-item ul {
   display: grid;
   gap: 10px;
-  margin-top: 4px;
-  border-top: 1px solid var(--line);
-  padding-top: 20px;
+  margin-top: 0;
 }
 .svc-item li {
-  display: flex;
-  gap: 12px;
   font-size: 15px;
   color: var(--ink-2);
 }
-.svc-item li::before {
+/* each piece of copy rides in its own slot; the slot hides it when it is out */
+.svc-m,
+.svc-word {
+  overflow: hidden;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+}
+.svc-word {
+  display: inline-block;
+  vertical-align: top;
+  white-space: nowrap;
+  margin-right: 0.24em;
+}
+.svc-word:last-child {
+  margin-right: 0;
+}
+.svc-title {
+  display: block;
+}
+.svc-part,
+.svc-ch {
+  display: inline-block;
+  will-change: transform;
+}
+.svc-m > .svc-part {
+  display: block;
+}
+.svc-m > a.svc-part {
+  display: inline-flex;
+}
+.svc-ch {
+  transform-origin: 0 100%;
+}
+.svc-rule {
+  display: block;
+  height: 1px;
+  margin-top: 4px;
+  background: var(--line);
+}
+.svc-item li > .svc-part {
+  display: flex;
+  gap: 12px;
+}
+.svc-item li > .svc-part::before {
   content: "";
   flex: none;
   margin-top: 9px;
@@ -797,13 +836,13 @@ main,
   color: var(--on-dark-2);
 }
 #services .svc-item .num,
-#services .svc-item h3 span {
+#services .svc-item h3 .svc-es {
   color: var(--on-dark-3);
 }
-#services .svc-item ul {
-  border-top-color: var(--line-dark);
+#services .svc-rule {
+  background: var(--line-dark);
 }
-#services .svc-item li::before {
+#services .svc-item li > .svc-part::before {
   border-color: var(--red-on-dark);
 }
 #services .link {

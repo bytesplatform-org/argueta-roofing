@@ -29,15 +29,47 @@ export default function Services() {
     const ticks = Array.from(root.current!.querySelectorAll<HTMLElement>(".svc-ticks b"));
     const n = services.length;
 
+    // every piece of copy rides in its own slot. Pieces are staggered top to
+    // bottom (letters of the title closer together than the lines), so a
+    // service arrives and leaves as a wave, and the wave runs backwards on
+    // the way back up
+    const parts = items.map((el) => {
+      const list = Array.from(el.querySelectorAll<HTMLElement>(".svc-part, .svc-ch, .svc-rule"));
+      let at = 0;
+      const offs = list.map((p) => {
+        const o = at;
+        at += p.classList.contains("svc-ch") ? 0.008 : 0.03;
+        return o;
+      });
+      const mid = at / 2;
+      return list.map((p, k) => ({ el: p, c: mid - offs[k], kind: p.classList.contains("svc-ch") ? 1 : p.classList.contains("svc-rule") ? 2 : 0 }));
+    });
+    // every piece holds still while the service is up (|d| < HOLD - its
+    // stagger), and is fully out by half way to the next one
+    const HOLD = 0.14;
+    const RAMP = 0.2;
+
     const show = (p: number) => {
       items.forEach((el, i) => {
         const d = p - i;
-        const a = Math.abs(d);
-        const o = 1 - Math.min(1, Math.max(0, (a - 0.3) / 0.3));
-        el.style.opacity = String(o);
-        el.style.transform = `translate3d(0, ${(-d * 56).toFixed(1)}px, 0)`;
-        el.style.visibility = o < 0.01 ? "hidden" : "visible";
-        el.inert = o < 0.5;
+        const on = Math.abs(d) < 0.75;
+        el.style.visibility = on ? "visible" : "hidden";
+        el.inert = Math.abs(d) > 0.4;
+        if (!on) return;
+        parts[i].forEach(({ el: part, c, kind }) => {
+          const dk = d + c;
+          const t = Math.min(1, Math.max(0, (Math.abs(dk) - HOLD) / RAMP));
+          const e = t * t * (3 - 2 * t);
+          const dir = dk < 0 ? 1 : -1; // below on the way in, above on the way out
+          if (kind === 2) {
+            part.style.transformOrigin = dk < 0 ? "left" : "right";
+            part.style.transform = `scaleX(${1 - e})`;
+          } else if (kind === 1) {
+            part.style.transform = `translate3d(0, ${(dir * e * 140).toFixed(2)}%, 0) rotate(${(dir * e * 6).toFixed(2)}deg)`;
+          } else {
+            part.style.transform = `translate3d(0, ${(dir * e * 105).toFixed(2)}%, 0)`;
+          }
+        });
       });
       // without the canvas, the photos crossfade on the same progress
       fallbacks.forEach((el, i) => (el.style.opacity = String(Math.max(0, 1 - Math.abs(p - i)))));
@@ -88,22 +120,43 @@ export default function Services() {
         <div className="svc-copy">
           {services.map((s) => (
             <article key={s.slug} className="svc-item">
-              <p className="num">
-                {s.n} / 0{services.length}
+              <p className="num svc-m">
+                <span className="svc-part">
+                  {s.n} / 0{services.length}
+                </span>
               </p>
-              <h3>
-                {s.title}
-                <span lang="es">{s.es}</span>
+              <h3 aria-label={`${s.title}, ${s.es}`}>
+                <span className="svc-title" aria-hidden="true">
+                  {s.title.split(" ").map((w, wi) => (
+                    <span key={wi} className="svc-word">
+                      {Array.from(w).map((c, ci) => (
+                        <span key={ci} className="svc-ch">
+                          {c}
+                        </span>
+                      ))}
+                    </span>
+                  ))}
+                </span>
+                <span className="svc-es svc-m" lang="es" aria-hidden="true">
+                  <span className="svc-part">{s.es}</span>
+                </span>
               </h3>
-              <p className="muted">{s.lead}</p>
+              <div className="svc-m">
+                <p className="muted svc-part">{s.lead}</p>
+              </div>
+              <i className="svc-rule" aria-hidden="true" />
               <ul>
                 {s.includes.map((x) => (
-                  <li key={x}>{x}</li>
+                  <li key={x} className="svc-m">
+                    <span className="svc-part">{x}</span>
+                  </li>
                 ))}
               </ul>
-              <a className="link" href={`/services/${s.slug}`}>
-                More on {s.title.toLowerCase()} <ArrowRight className="size-4" />
-              </a>
+              <div className="svc-m">
+                <a className="link svc-part" href={`/services/${s.slug}`}>
+                  More on {s.title.toLowerCase()} <ArrowRight className="size-4" />
+                </a>
+              </div>
             </article>
           ))}
         </div>
