@@ -168,6 +168,20 @@ export default function Areas() {
           },
         },
       );
+      // leave: the questions are laid over the map
+      const next = root.current!.nextElementSibling as HTMLElement | null;
+      if (next) {
+        gsap.fromTo(
+          root.current,
+          { y: 0 },
+          {
+            y: () => window.innerHeight * 0.5,
+            ease: "none",
+            immediateRender: false,
+            scrollTrigger: { trigger: next, start: "top bottom", end: "top top", scrub: true, invalidateOnRefresh: true },
+          },
+        );
+      }
     }, root);
     return () => ctx.revert();
   }, []);

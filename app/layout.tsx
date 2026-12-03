@@ -68,7 +68,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <Script src={embeds.formScript} strategy="lazyOnload" />
         <Script
           src={embeds.chatLoader}
           strategy="lazyOnload"

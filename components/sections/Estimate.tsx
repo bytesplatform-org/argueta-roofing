@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { business, embeds } from "@/lib/content";
+import EstimateForm from "@/components/EstimateForm";
+import { business } from "@/lib/content";
 import { gsap, raiseLines, riseIn } from "@/lib/motion";
 
 /** The day ends where every page should: the estimate form. */
@@ -38,25 +39,7 @@ export default function Estimate() {
             <li>{business.hours}</li>
           </ul>
         </div>
-        <div className="form-card">
-          <iframe
-            src={embeds.form}
-            id={`inline-${embeds.formId}`}
-            title="Request a free estimate"
-            loading="lazy"
-            data-layout="{'id':'INLINE'}"
-            data-trigger-type="alwaysShow"
-            data-trigger-value=""
-            data-activation-type="alwaysActivated"
-            data-activation-value=""
-            data-deactivation-type="neverDeactivate"
-            data-deactivation-value=""
-            data-form-name="Website Form"
-            data-height="880"
-            data-layout-iframe-id={`inline-${embeds.formId}`}
-            data-form-id={embeds.formId}
-          />
-        </div>
+        <EstimateForm />
       </div>
     </section>
   );
