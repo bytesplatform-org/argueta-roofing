@@ -64,6 +64,15 @@ const jsonLd = [
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${archivo.variable} ${plexMono.variable} ${serif.variable}`}>
+      <head>
+        {/* a reload starts the day over: the browser must not put the page
+            back where it was, so this runs before anything is painted */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `history.scrollRestoration="manual";addEventListener("pagehide",function(){scrollTo(0,0)});`,
+          }}
+        />
+      </head>
       <body>
         <noscript>
           <style>{`.preloader{display:none}`}</style>

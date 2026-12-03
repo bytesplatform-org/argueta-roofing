@@ -24,6 +24,9 @@ export function lockScroll(on: boolean) {
  * (also on the ticker) always measures rects after the scroll has moved.
  */
 export function startSmoothScroll(): () => void {
+  // ScrollTrigger remembers where the page was on refresh; it should not
+  ScrollTrigger.clearScrollMemory("manual");
+  window.scrollTo(0, 0);
   if (reducedMotion()) return () => {};
   let cancelled = false;
   const tick = (time: number) => lenis?.raf(time * 1000);
@@ -31,6 +34,7 @@ export function startSmoothScroll(): () => void {
     if (cancelled) return;
     lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 }) as unknown as LenisLike;
     lenis.on("scroll", ScrollTrigger.update);
+    lenis.scrollTo(0, { immediate: true, force: true });
     if (locked) lenis.stop();
     gsap.ticker.add(tick, false, true);
     gsap.ticker.lagSmoothing(0);
