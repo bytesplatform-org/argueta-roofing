@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { work } from "@/lib/content";
 import { getStage } from "@/lib/gl/stage";
-import { createRollsPass } from "@/lib/gl/passes/rolls";
+import { createReelPass } from "@/lib/gl/passes/reel";
 import { gsap, raiseLines, riseIn, ScrollTrigger } from "@/lib/motion";
 import { ArrowRight } from "../icons";
 
@@ -16,7 +16,7 @@ export default function Work() {
 
   useEffect(() => {
     const stage = getStage();
-    const pass = stage ? createRollsPass(strip.current!, work.map((w) => w.src)) : null;
+    const pass = stage ? createReelPass(strip.current!, work.map((w) => w.src)) : null;
     const remove = pass ? stage!.add(pass) : null;
     if (pass) pass.onCenter = (i) => setCurrent(i);
 
@@ -51,7 +51,7 @@ export default function Work() {
             </h2>
           </div>
           <p className="lede muted" style={{ maxWidth: 26 + "em" }}>
-            Real photos from roofs we&apos;ve torn off, rebuilt, and finished. Drag the strip, or keep scrolling.
+            Real photos from roofs we&apos;ve torn off, rebuilt, and finished. Drag the reel, or keep scrolling.
           </p>
         </div>
         <div ref={strip} className="strip" aria-label="Job site photos">

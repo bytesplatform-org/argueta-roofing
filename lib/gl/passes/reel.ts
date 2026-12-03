@@ -1,12 +1,12 @@
 /**
- * RECENT WORK: job photos on a membrane run between two rolls.
+ * RECENT WORK: an endless reel of job photos on a curved screen.
  *
- * The photos sit end to end on one long strip. Inside the anchor the strip
- * lies flat; past the left and right roll lines it wraps around a vertical
- * cylinder, so photos come off the right roll and wind onto the left one.
- * Offset = scroll position through the section + the reader's drag, with a
- * little inertia on release. The roll faces turning away are culled, so a
- * roll reads as a solid drum, not a see-through spiral.
+ * The photos run end to end and loop forever. Scroll, drag, and a slow
+ * idle drift all move the reel. It is laid on the inside of a wide
+ * cylinder: toward the left and right edges the photos turn away (squash
+ * across) and flare taller, so the strip reads as a wrap-around screen.
+ * The faster it moves, the harder it bends and the more the colour
+ * channels split at the edges.
  */
 
 import * as THREE from "three";
@@ -15,31 +15,27 @@ import { imageSize, loadTexture, markReady, type Pass } from "../stage";
 
 const vertex = /* glsl */ `
 ${COMMON}
-uniform float uX;        // tile's left edge on the strip, minus offset, px (local)
-uniform float uW;        // tile width, px
-uniform float uRollL;    // local x of the left roll line
-uniform float uRollR;
-uniform float uR;        // roll radius
+uniform float uX;      // tile left edge, local px
+uniform float uW;      // tile width
+uniform float uBend;   // 0 flat .. ~0.5 hard
+uniform float uArc;    // half arc of the screen, radians
 varying vec2 vS;
-varying float vTheta;
+varying float vN;
 void main() {
   vec2 s = vec2(uv.x, 1.0 - uv.y);
   vS = s;
+  float W = uRect.z;
+  float H = uRect.w;
   float x = uX + s.x * uW;
-  float y = s.y * uRect.w;
-  float z = 0.0;
-  float theta = 0.0;
-  if (x < uRollL) {
-    theta = (uRollL - x) / uR;
-    x = uRollL - uR * sin(theta);
-    z = -uR * (1.0 - cos(theta));
-  } else if (x > uRollR) {
-    theta = (x - uRollR) / uR;
-    x = uRollR + uR * sin(theta);
-    z = -uR * (1.0 - cos(theta));
-  }
-  vTheta = theta;
-  gl_Position = toClip(uRect.xy + vec2(x, y), z * 2.0);
+  float n = (x - W * 0.5) / (W * 0.5);          // -1 .. 1 across the screen
+  vN = n;
+  // around the cylinder: equal arc steps get shorter toward the edges
+  float a = clamp(n, -1.7, 1.7) * uArc;
+  float px = W * 0.5 + W * 0.5 * sin(a) / sin(uArc);
+  // and the edges come toward you, so they stand taller
+  float flare = 1.0 + uBend * n * n;
+  float py = H * 0.5 + (s.y - 0.5) * H * flare;
+  gl_Position = toClip(uRect.xy + vec2(px, py), 0.0);
 }
 `;
 
@@ -51,36 +47,42 @@ uniform sampler2D uTex;
 uniform vec2 uImg;
 uniform float uW;
 uniform float uHover;
+uniform float uSplit;
 varying vec2 vS;
-varying float vTheta;
+varying float vN;
 void main() {
-  if (vTheta > 9.0) discard; // deep inside the roll
   vec2 size = vec2(uW, uRect.w);
-  float a = vTheta > 0.01 ? 1.0 : rounded(vS * size, size, 10.0);
+  float a = rounded(vS * size, size, 12.0);
   if (a <= 0.0) discard;
   float zoom = 1.0 - 0.05 * uHover;
   vec2 uv = cover((vS - 0.5) * zoom + 0.5, size, uImg);
   uv.y = 1.0 - uv.y;
-  vec3 c = texture2D(uTex, uv).rgb;
-  // drums: lit face toward the viewer, falling to dark at the sides
-  float face = cos(min(vTheta, 3.14159));
-  float spec = exp(-pow(vTheta - 0.55, 2.0) / 0.03) * 0.35;
-  c = vTheta > 0.01 ? c * (0.35 + 0.65 * max(face, 0.0)) + spec : c;
-  c *= 0.94 + 0.06 * uHover;
+  // colour split grows toward the edges and with speed
+  float e = clamp(abs(vN), 0.0, 1.4);
+  vec2 off = vec2(sign(vN) * uSplit * e * e, 0.0);
+  vec3 c;
+  c.r = texture2D(uTex, uv + off).r;
+  c.g = texture2D(uTex, uv).g;
+  c.b = texture2D(uTex, uv - off).b;
+  // the screen falls off a touch as it turns away
+  c *= 1.0 - 0.18 * smoothstep(0.55, 1.15, e);
+  c *= 0.95 + 0.05 * uHover;
   gl_FragColor = vec4(c, a);
 }
 `;
 
-export type RollsPass = Pass & {
+export type ReelPass = Pass & {
   setScroll(q: number): void;
   onCenter?: (index: number) => void;
   ready: Promise<void>;
 };
 
-export function createRollsPass(el: HTMLElement, urls: string[]): RollsPass {
+const mod = (a: number, n: number) => ((a % n) + n) % n;
+
+export function createReelPass(el: HTMLElement, urls: string[]): ReelPass {
   const scene = new THREE.Scene();
   scene.visible = false;
-  const geometry = new THREE.PlaneGeometry(1, 1, 64, 1);
+  const geometry = new THREE.PlaneGeometry(1, 1, 48, 1);
   type Tile = { mesh: THREE.Mesh; u: Record<string, THREE.IUniform>; hover: number };
   const tiles: Tile[] = urls.map(() => {
     const u: Record<string, THREE.IUniform> = {
@@ -90,10 +92,10 @@ export function createRollsPass(el: HTMLElement, urls: string[]): RollsPass {
       uImg: { value: new THREE.Vector2(4, 3) },
       uX: { value: 0 },
       uW: { value: 100 },
-      uRollL: { value: 0 },
-      uRollR: { value: 0 },
-      uR: { value: 20 },
+      uBend: { value: 0 },
+      uArc: { value: 0.6 },
       uHover: { value: 0 },
+      uSplit: { value: 0 },
     };
     const mesh = new THREE.Mesh(
       geometry,
@@ -104,13 +106,14 @@ export function createRollsPass(el: HTMLElement, urls: string[]): RollsPass {
     return { mesh, u, hover: 0 };
   });
 
-  // ---- offset: scroll + drag with inertia
   let scrollQ = 0;
+  let drift = 0;
   let drag = 0;
   let dragVel = 0;
   let dragging = false;
   let lastX = 0;
-  let span = 0; // strip length minus the flat run
+  let prev = NaN;
+  let speed = 0;
   let centered = -1;
 
   const onDown = (e: PointerEvent) => {
@@ -124,8 +127,8 @@ export function createRollsPass(el: HTMLElement, urls: string[]): RollsPass {
     if (!dragging) return;
     const dx = e.clientX - lastX;
     lastX = e.clientX;
-    drag -= dx * 1.4;
-    dragVel = -dx * 1.4;
+    drag -= dx * 1.3;
+    dragVel = -dx * 1.3;
   };
   const onUp = () => {
     dragging = false;
@@ -145,11 +148,11 @@ export function createRollsPass(el: HTMLElement, urls: string[]): RollsPass {
     markReady(el);
   });
 
-  const api: RollsPass = {
+  const api: ReelPass = {
     el,
     scene,
     order: 2,
-    margin: 160,
+    margin: 200,
     ready,
     setScroll(q) {
       scrollQ = q;
@@ -157,39 +160,46 @@ export function createRollsPass(el: HTMLElement, urls: string[]): RollsPass {
     update({ rect, vw, vh, dt, pointer }) {
       const W = rect.width;
       const H = rect.height;
-      const tileW = Math.round(H * 1.32);
-      const gap = Math.max(12, Math.round(W * 0.012));
-      const R = Math.max(14, H * 0.075);
-      const rollL = Math.max(R * 1.6, W * 0.05);
-      const rollR = W - rollL;
-      const total = urls.length * (tileW + gap) - gap;
-      span = total - (rollR - rollL);
+      const tileW = Math.round(H * 1.3);
+      const gap = Math.max(14, Math.round(W * 0.014));
+      const pitch = tileW + gap;
+      const loop = urls.length * pitch;
 
       if (!dragging) {
         drag += dragVel;
         dragVel *= Math.pow(0.04, dt);
+        drift += dt * 28; // never quite still
       }
-      // keep the strip on its rolls: never run off either end
-      const base = scrollQ * span;
-      drag = Math.min(Math.max(drag, -base - (rollR - rollL) * 0.4), span - base + (rollR - rollL) * 0.4);
-      const offset = base + drag - rollL;
+      // a pass through the section moves the reel about two screens
+      const offset = scrollQ * W * 2.2 + drag + drift;
+
+      // speed in px/s, smoothed; it drives the bend and the colour split
+      const v = Number.isNaN(prev) ? 0 : (offset - prev) / Math.max(dt, 1 / 240);
+      prev = offset;
+      speed += (Math.min(Math.abs(v), 6000) - speed) * Math.min(1, dt * 5);
+      const k = Math.min(speed / 3000, 1);
+      const bend = 0.08 + 0.2 * k;
+      const arc = 0.55 + 0.35 * k;
+      const split = 0.002 + 0.014 * k;
 
       let best = -1;
       let bestD = Infinity;
       tiles.forEach((t, i) => {
-        const x = i * (tileW + gap) - offset;
+        // wrap each tile into the window [-pitch, loop - pitch)
+        const x = mod(i * pitch - offset + pitch, loop) - pitch;
         const u = t.u;
         (u.uViewport.value as THREE.Vector2).set(vw, vh);
         (u.uRect.value as THREE.Vector4).set(rect.left, rect.top, W, H);
         u.uX.value = x;
         u.uW.value = tileW;
-        u.uRollL.value = rollL;
-        u.uRollR.value = rollR;
-        u.uR.value = R;
+        u.uBend.value = bend;
+        u.uArc.value = arc;
+        u.uSplit.value = split;
+        t.mesh.visible = x < W + pitch && x + tileW > -pitch;
         const over =
           pointer.has && !dragging &&
           pointer.y > rect.top && pointer.y < rect.bottom &&
-          pointer.x - rect.left > Math.max(x, rollL) && pointer.x - rect.left < Math.min(x + tileW, rollR);
+          pointer.x - rect.left > x && pointer.x - rect.left < x + tileW;
         t.hover += ((over ? 1 : 0) - t.hover) * Math.min(1, dt * 8);
         u.uHover.value = t.hover;
         const d = Math.abs(x + tileW / 2 - W / 2);

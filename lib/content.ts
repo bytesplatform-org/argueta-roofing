@@ -196,3 +196,47 @@ export const embeds = {
   chatResources: "https://widgets.leadconnectorhq.com/chat-widget/loader.js",
   chatWidgetId: "6acf80f1ec8077d80b400e83",
 };
+
+/**
+ * SAMPLE REVIEWS: placeholder copy for layout only. These are not real
+ * customer reviews. Replace them with real ones (or restore the review
+ * widget in embeds.reviews) before the site goes live.
+ */
+export const sampleReviews = [
+  {
+    quote: "They walked the roof with us, explained what was failing around the rooftop units, and the written price was the price we paid.",
+    who: "Property manager",
+    where: "Hartford, CT",
+    job: "TPO replacement",
+  },
+  {
+    quote: "Tear-off, deck repair and the new membrane were all one crew. Nobody pointing at another company when we had questions.",
+    who: "Building owner",
+    where: "Manchester, CT",
+    job: "Tear-off and install",
+  },
+  {
+    quote: "Our maintenance team speaks Spanish and so does their foreman. That alone made the whole job easier to coordinate.",
+    who: "Facilities director",
+    where: "New Britain, CT",
+    job: "Leak repair",
+  },
+  {
+    quote: "Warning lines up and units protected before anyone started. The site was cleaner when they left than when they arrived.",
+    who: "General contractor",
+    where: "Springfield, MA",
+    job: "Roof replacement",
+  },
+  {
+    quote: "Fast answer on the phone, roof walk the same week, and a photo report showing exactly where the water was getting in.",
+    who: "Retail plaza owner",
+    where: "West Hartford, CT",
+    job: "Inspection and repair",
+  },
+  {
+    quote: "They handled the asbestos removal and the new roof in one schedule. No gaps, no surprises on the invoice.",
+    who: "Property owner",
+    where: "Worcester, MA",
+    job: "Asbestos removal and roofing",
+  },
+];
