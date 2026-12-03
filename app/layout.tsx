@@ -66,6 +66,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${archivo.variable} ${plexMono.variable} ${serif.variable}`}>
       <body>
+        <noscript>
+          <style>{`.preloader{display:none}`}</style>
+        </noscript>
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Script

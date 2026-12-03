@@ -7,8 +7,17 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 export { gsap, ScrollTrigger, SplitText, reducedMotion };
 
-type LenisLike = { raf(t: number): void; destroy(): void; on(e: "scroll", cb: () => void): void; scrollTo(t: number | string | HTMLElement, o?: object): void };
+type LenisLike = { raf(t: number): void; stop(): void; start(): void; destroy(): void; on(e: "scroll", cb: () => void): void; scrollTo(t: number | string | HTMLElement, o?: object): void };
 let lenis: LenisLike | null = null;
+let locked = false;
+
+/** Holds the page still (the preloader is up) and lets it go again. */
+export function lockScroll(on: boolean) {
+  locked = on;
+  document.documentElement.classList.toggle("is-locked", on);
+  if (on) lenis?.stop();
+  else lenis?.start();
+}
 
 /**
  * Lenis rides the GSAP ticker at the front of the queue, so the stage
@@ -22,6 +31,7 @@ export function startSmoothScroll(): () => void {
     if (cancelled) return;
     lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 }) as unknown as LenisLike;
     lenis.on("scroll", ScrollTrigger.update);
+    if (locked) lenis.stop();
     gsap.ticker.add(tick, false, true);
     gsap.ticker.lagSmoothing(0);
   });

@@ -6,6 +6,7 @@ import { business } from "@/lib/content";
 import { getStage } from "@/lib/gl/stage";
 import { createStormPass, type StormPass } from "@/lib/gl/passes/storm";
 import { gsap, reducedMotion, ScrollTrigger } from "@/lib/motion";
+import { markHeroReady, whenCurtainUp } from "@/lib/preloader";
 import { ArrowRight, Phone } from "../icons";
 
 const IMAGE = "/images/work/membrane-field-clouds.jpg";
@@ -72,6 +73,16 @@ export default function Hero() {
     const repaint = () => pass && paintHeadline(pass, section, lines);
     const ro = new ResizeObserver(repaint);
 
+    // the preloader waits for the picture; the intro waits for the preloader
+    let live = true;
+    const pictured = (pass ? pass.ready : Promise.resolve()).then(() => {
+      if (live) {
+        repaint();
+        ro.observe(section);
+      }
+      markHeroReady();
+    });
+
     const ctx = gsap.context(() => {
       if (reduced) return;
       const intro = gsap.timeline({ paused: true });
@@ -123,13 +134,9 @@ export default function Hero() {
       intro.from(".hero-base > *", { opacity: 0, y: 24, duration: 1, ease: "power3.out", stagger: 0.08 }, 1.7);
       intro.from(".hero-base", { "--seam": 0, duration: 1.4, ease: "expo.inOut" }, 1.5);
 
-      if (pass) {
-        pass.ready.then(() => {
-          repaint();
-          ro.observe(section);
-          intro.play();
-        });
-      } else intro.play();
+      Promise.all([pictured, whenCurtainUp]).then(() => {
+        if (live) intro.play();
+      });
 
       // leave: the next section is laid over the hero. Nothing in the hero
       // changes; it holds back at half speed while the sheet below rides up
@@ -152,6 +159,7 @@ export default function Hero() {
 
     ScrollTrigger.refresh();
     return () => {
+      live = false;
       ro.disconnect();
       ctx.revert();
       remove?.();

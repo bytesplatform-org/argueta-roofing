@@ -1,6 +1,7 @@
 import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
+import Preloader from "@/components/Preloader";
 import Areas from "@/components/sections/Areas";
 import Estimate from "@/components/sections/Estimate";
 import Faq from "@/components/sections/Faq";
@@ -16,6 +17,7 @@ import Work from "@/components/sections/Work";
 export default function HomePage() {
   return (
     <>
+      <Preloader />
       <Nav />
       <main>
         <Hero />
