@@ -92,7 +92,9 @@ export default function Nav() {
               aria-controls="deck"
               onClick={() => setOpen((o) => !o)}
             >
-              <span className="nav-menu-label">{open ? "Close" : "Menu"}</span>
+              <span className="nav-menu-label">
+                <span>{open ? "Close" : "Menu"}</span>
+              </span>
               <span className="nav-menu-icon" aria-hidden="true">
                 <i />
                 <i />
