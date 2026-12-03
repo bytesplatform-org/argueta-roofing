@@ -2,17 +2,10 @@
 
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { business } from "@/lib/content";
+import { formatPhone } from "@/lib/phone";
 import { requestEstimate, type EstimateField, type EstimateState } from "@/lib/estimate";
 
 const NEEDS = ["Leak or repair", "Full replacement", "Inspection", "Demolition", "Asbestos removal", "Not sure yet"];
-
-/** (470) 624-1232 as you type */
-function formatPhone(raw: string) {
-  const d = raw.replace(/\D/g, "").replace(/^1/, "").slice(0, 10);
-  if (d.length < 4) return d;
-  if (d.length < 7) return `(${d.slice(0, 3)}) ${d.slice(3)}`;
-  return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
-}
 
 function Field({
   n,

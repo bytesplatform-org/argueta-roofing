@@ -28,10 +28,6 @@ export async function requestEstimate(_prev: EstimateState, fd: FormData): Promi
     sms: fd.get("sms") === "on" ? "yes" : "no",
   };
 
-  // a person never fills the hidden field, and takes more than 3s to type
-  const started = Number(fd.get("t"));
-  if (text(fd, "website") || !started || Date.now() - started < 3000) return { status: "sent", first: "" };
-
   const digits = v.phone.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
   const errors: EstimateState["errors"] = {};
   if (v.name.length < 2) errors.name = "Tell us who to ask for.";
@@ -39,6 +35,11 @@ export async function requestEstimate(_prev: EstimateState, fd: FormData): Promi
   if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) errors.email = "That email doesn't look right.";
   if (v.address.length < 5) errors.address = "Add the street and town of the building.";
   if (Object.keys(errors).length) return { status: "invalid", errors, values: v };
+
+  // a person never fills the hidden field, and takes more than 3s to type;
+  // a bot is told it worked and nothing is sent
+  const started = Number(fd.get("t"));
+  if (text(fd, "website") || !started || Date.now() - started < 3000) return { status: "sent", first: "" };
 
   const lead = {
     ...v,
@@ -49,16 +50,21 @@ export async function requestEstimate(_prev: EstimateState, fd: FormData): Promi
     submitted_at: new Date().toISOString(),
   };
 
+  if (!(await forward(lead))) return { status: "failed", values: v };
+  return { status: "sent", first: lead.first_name };
+}
+
+/** Sends a lead on to LEAD_WEBHOOK_URL. False when it could not be delivered. */
+async function forward(lead: Record<string, string>): Promise<boolean> {
   const url = process.env.LEAD_WEBHOOK_URL;
   if (!url) {
     if (process.env.NODE_ENV !== "production") {
-      console.info("[estimate] LEAD_WEBHOOK_URL is not set; request not forwarded.");
-      return { status: "sent", first: lead.first_name };
+      console.info("[lead] LEAD_WEBHOOK_URL is not set; request not forwarded.");
+      return true;
     }
-    console.error("[estimate] LEAD_WEBHOOK_URL is not set.");
-    return { status: "failed", values: v };
+    console.error("[lead] LEAD_WEBHOOK_URL is not set.");
+    return false;
   }
-
   try {
     const res = await fetch(url, {
       method: "POST",
@@ -67,9 +73,50 @@ export async function requestEstimate(_prev: EstimateState, fd: FormData): Promi
       signal: AbortSignal.timeout(10_000),
     });
     if (!res.ok) throw new Error(`webhook ${res.status}`);
+    return true;
   } catch (err) {
-    console.error("[estimate] forward failed:", (err as Error).message);
-    return { status: "failed", values: v };
+    console.error("[lead] forward failed:", (err as Error).message);
+    return false;
   }
-  return { status: "sent", first: lead.first_name };
+}
+
+export type QuestionField = "name" | "phone" | "message";
+export type QuestionState = {
+  status: "idle" | "sent" | "invalid" | "failed";
+  errors?: Partial<Record<QuestionField, string>>;
+  first?: string;
+  phone?: string;
+  message?: string;
+  sms?: boolean;
+};
+
+/** The chat panel: a question, answered by text message. */
+export async function askQuestion(_prev: QuestionState, fd: FormData): Promise<QuestionState> {
+  const v = {
+    name: text(fd, "name", 120),
+    phone: text(fd, "phone", 40),
+    message: text(fd, "message", 2000),
+    sms: fd.get("sms") === "on" ? "yes" : "no",
+  };
+  const digits = v.phone.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+  const errors: QuestionState["errors"] = {};
+  if (v.name.length < 2) errors.name = "Your name, please.";
+  if (digits.length !== 10) errors.phone = "A 10-digit number we can text.";
+  if (v.message.length < 2) errors.message = "What would you like to ask?";
+  if (Object.keys(errors).length) return { status: "invalid", errors };
+
+  const started = Number(fd.get("t"));
+  if (text(fd, "website") || !started || Date.now() - started < 2000) return { status: "sent", first: "" };
+
+  const first = v.name.split(/\s+/)[0];
+  const ok = await forward({
+    ...v,
+    phone: `+1${digits}`,
+    first_name: first,
+    last_name: v.name.split(/\s+/).slice(1).join(" "),
+    source: "Website chat",
+    submitted_at: new Date().toISOString(),
+  });
+  if (!ok) return { status: "failed" };
+  return { status: "sent", first, phone: v.phone, message: v.message, sms: v.sms === "yes" };
 }

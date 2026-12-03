@@ -2,6 +2,7 @@ import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
 import Preloader from "@/components/Preloader";
+import ChatWidget from "@/components/ChatWidget";
 import Areas from "@/components/sections/Areas";
 import Estimate from "@/components/sections/Estimate";
 import Faq from "@/components/sections/Faq";
@@ -32,6 +33,7 @@ export default function HomePage() {
         <Estimate />
       </main>
       <Footer />
+      <ChatWidget />
       <Experience />
     </>
   );

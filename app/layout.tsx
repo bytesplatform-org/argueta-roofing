@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
-import Script from "next/script";
-import { business, embeds, faqs, home, places } from "@/lib/content";
+import { business, faqs, home, places } from "@/lib/content";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -71,12 +70,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </noscript>
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <Script
-          src={embeds.chatLoader}
-          strategy="lazyOnload"
-          data-resources-url={embeds.chatResources}
-          data-widget-id={embeds.chatWidgetId}
-        />
       </body>
     </html>
   );
