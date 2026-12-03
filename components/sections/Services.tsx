@@ -69,7 +69,7 @@ export default function Services() {
   }, []);
 
   return (
-    <section id="services" ref={root} className="tone-light" data-hour="8" data-tone="light" data-bg="#eef0f1">
+    <section id="services" ref={root} className="tone-dark" data-hour="8" data-tone="dark" data-bg="#151a2a">
       <div className="svc-sheet">
       <div className="wrap statement">
         <p className="stamp">

@@ -130,7 +130,7 @@ export default function Habits() {
 
   return (
     <div ref={shell} className="why-shell">
-      <section id="why" ref={root} className="why tone-dark" data-hour="10" data-tone="dark" data-bg="#eef0f1">
+      <section id="why" ref={root} className="why tone-dark" data-hour="10" data-tone="dark" data-bg="#151a2a">
         <div className="why-courses" aria-hidden="true">
           {Array.from({ length: COURSES }, (_, i) => (
             <i key={i} />

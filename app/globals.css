@@ -669,10 +669,10 @@ main,
   min-height: 52svh;
   display: flex;
   align-items: flex-start;
-  background: var(--paper);
+  background: #151a2a;
   border-radius: clamp(24px, 3vw, 48px) clamp(24px, 3vw, 48px) 0 0;
   /* the shadow falls only on the hero above, never on the section below */
-  box-shadow: 0 -24px 60px rgb(7 13 24 / 0.28);
+  box-shadow: 0 -24px 60px rgb(7 13 24 / 0.45);
   clip-path: inset(-120px 0 0 0);
 }
 .svc-sheet .statement {
@@ -790,6 +790,30 @@ main,
   background: var(--red);
   transform-origin: left;
   transform: scaleX(0);
+}
+/* services sit on the same slate as the reviews */
+#services .statement .lede,
+#services .svc-item li {
+  color: var(--on-dark-2);
+}
+#services .svc-item .num,
+#services .svc-item h3 span {
+  color: var(--on-dark-3);
+}
+#services .svc-item ul {
+  border-top-color: var(--line-dark);
+}
+#services .svc-item li::before {
+  border-color: var(--red-on-dark);
+}
+#services .link {
+  color: var(--red-on-dark);
+}
+#services .svc-ticks i {
+  background: var(--line-dark);
+}
+#services .svc-ticks i b {
+  background: var(--red-on-dark);
 }
 @media (max-width: 900px) {
   .statement {
