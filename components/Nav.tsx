@@ -1,20 +1,29 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { business, services } from "@/lib/content";
+import { business, home, places, services } from "@/lib/content";
 import { gsap, reducedMotion } from "@/lib/motion";
 import { ArrowRight } from "./icons";
 import LanguageToggle from "./LanguageToggle";
 
 const links = [
-  ["Services", "#services"],
-  ["Why Argueta", "#why"],
-  ["How a job runs", "#process"],
-  ["Recent work", "#work"],
-  ["Where we work", "#areas"],
-  ["Questions", "#faq"],
-  ["Free estimate", "#estimate"],
+  ["Home", "/"],
+  ["Services", "/services"],
+  ["Locations", "/locations"],
+  ["Gallery", "/gallery"],
+  ["Blog", "/blog"],
+  ["About", "/about"],
 ] as const;
+
+// the cities, by region, for the Locations panel; East Hartford leads as home base
+const regions = ["Greater Hartford", "Across Connecticut", "New England & New York"].map((region) => ({
+  region,
+  cities: [
+    ...(region === "Greater Hartford" ? [{ name: home.name, state: home.state, slug: "east-hartford-ct" }] : []),
+    ...places.filter((p) => p.region === region),
+  ],
+}));
 
 const STRIPS = 7;
 
@@ -27,6 +36,10 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   const deck = useRef<HTMLDivElement>(null);
   const tl = useRef<gsap.core.Timeline | null>(null);
+  const path = usePathname();
+  const isHome = path === "/";
+  // the home page's anchors, reached from any page
+  const to = (hash: string) => (isHome ? hash : `/${hash}`);
 
   useEffect(() => {
     const root = deck.current!;
@@ -70,7 +83,10 @@ export default function Nav() {
     <>
       <header className="nav" data-tone="dark" data-open={open}>
         <div className="nav-inner">
-          <a href="#top" className="nav-logo" aria-label="Argueta Roofing, back to top" onClick={() => setOpen(false)}>
+          <a
+            href={isHome ? "#top" : "/"}
+            className="nav-logo"
+            aria-label={isHome ? "Argueta Roofing, back to top" : "Argueta Roofing, home"} onClick={() => setOpen(false)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="logo-ink" src="/images/logo.png" alt="" width={1039} height={240} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -83,7 +99,7 @@ export default function Nav() {
             <a className="nav-phone mono" href={business.phoneHref}>
               {business.phone}
             </a>
-            <a className="nav-cta" href="#estimate" onClick={() => setOpen(false)}>
+            <a className="nav-cta" href={to("#estimate")} onClick={() => setOpen(false)}>
               Free estimate
             </a>
             <button
@@ -113,12 +129,63 @@ export default function Nav() {
         <div className="deck-body">
           <nav className="deck-nav" aria-label="Menu">
             {links.map(([label, href], i) => (
-              <a key={href} className="deck-link" href={href} onClick={() => setOpen(false)}>
-                <span>
-                  <em className="mono">{String(i + 1).padStart(2, "0")}</em>
-                  {label}
-                </span>
-              </a>
+              <div
+                key={href}
+                className="deck-item"
+                data-sub={href === "/services" ? "svc" : href === "/locations" ? "loc" : undefined}
+              >
+                <a
+                  className="deck-link"
+                  href={isHome && href.startsWith("/#") ? href.slice(1) : isHome && href === "/" ? "#top" : href}
+                  aria-current={href === "/" ? (isHome ? "page" : undefined) : path.startsWith(href) ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  <span>
+                    <em className="mono">{String(i + 1).padStart(2, "0")}</em>
+                    {label}
+                    {(href === "/services" || href === "/locations") && (
+                      <svg className="deck-chev" viewBox="0 0 12 12" aria-hidden="true">
+                        <path d="M4.5 2.5L8 6l-3.5 3.5" />
+                      </svg>
+                    )}
+                  </span>
+                </a>
+                {/* hovering Services lays its three pages out beside it */}
+                {href === "/services" && (
+                  <ul className="deck-sub" aria-label="Services">
+                    {services.map((s, j) => (
+                      <li key={s.slug} style={{ "--i": j } as React.CSSProperties}>
+                        <a href={`/services/${s.slug}`} onClick={() => setOpen(false)}>
+                          <b>
+                            {s.title} <i lang="es">/ {s.es}</i>
+                          </b>
+                          <small>{s.lead}</small>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {/* hovering Locations lays out every city, by region */}
+                {href === "/locations" && (
+                  <div className="deck-sub" data-kind="loc" aria-label="Locations">
+                    {regions.map((r, j) => (
+                      <div key={r.region} className="deck-sub-col">
+                        <p className="mono">{r.region}</p>
+                        <ul>
+                          {r.cities.map((c) => (
+                            <li key={c.slug} style={{ "--i": j } as React.CSSProperties}>
+                              <a href={`/locations/${c.slug}`} onClick={() => setOpen(false)}>
+                                {c.name}
+                                <i>, {c.state}</i>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
           </nav>
           <aside className="deck-side">
@@ -140,11 +207,15 @@ export default function Nav() {
               <p className="mono deck-label">What we do</p>
               <ul>
                 {services.map((s) => (
-                  <li key={s.slug}>{s.title}</li>
+                  <li key={s.slug}>
+                    <a href={`/services/${s.slug}`} onClick={() => setOpen(false)}>
+                      {s.title}
+                    </a>
+                  </li>
                 ))}
               </ul>
             </div>
-            <a className="btn btn-primary" href="#estimate" onClick={() => setOpen(false)}>
+            <a className="btn btn-primary" href={to("#estimate")} onClick={() => setOpen(false)}>
               Get a free estimate <ArrowRight />
             </a>
           </aside>

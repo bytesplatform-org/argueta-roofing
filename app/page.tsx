@@ -13,6 +13,13 @@ import Process from "@/components/sections/Process";
 import Reviews from "@/components/sections/Reviews";
 import Services from "@/components/sections/Services";
 import Work from "@/components/sections/Work";
+import { faqs } from "@/lib/content";
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+};
 
 /** One workday on the roof, 7 AM to 7 PM, top to bottom. */
 export default function HomePage() {
@@ -35,6 +42,7 @@ export default function HomePage() {
       <Footer />
       <ChatWidget />
       <Experience />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
     </>
   );
 }

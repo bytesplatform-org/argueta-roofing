@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { business } from "@/lib/content";
-import { gsap, lockScroll, reducedMotion } from "@/lib/motion";
+import { gsap, jumpToHash, lockScroll, reducedMotion } from "@/lib/motion";
 import { raiseCurtain, whenHeroReady } from "@/lib/preloader";
+import { arriving, holdCover, whenRevealed } from "@/lib/transition";
 
 const STRIPS = 6;
 const MIN = 1.5; // seconds: never a flash, even from cache
@@ -27,6 +28,19 @@ export default function Preloader() {
 
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
+
+    // from another page of the site: the page transition's courses stand in
+    // for the count, held until the stage is ready
+    if (arriving()) {
+      holdCover(Promise.all([whenHeroReady, document.fonts?.ready]));
+      whenRevealed().then(() => {
+        raiseCurtain();
+        jumpToHash();
+        setGone(true);
+      });
+      return;
+    }
+
     lockScroll(true);
 
     let ready = false;
@@ -53,12 +67,14 @@ export default function Preloader() {
       if (reducedMotion()) {
         raiseCurtain();
         lockScroll(false);
+        jumpToHash();
         gsap.to(el, { opacity: 0, duration: 0.3, onComplete: () => setGone(true) });
         return;
       }
       const tl = gsap.timeline({
         onComplete: () => {
           lockScroll(false);
+          jumpToHash();
           setGone(true);
         },
       });

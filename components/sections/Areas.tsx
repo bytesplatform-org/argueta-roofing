@@ -128,7 +128,7 @@ function Arrow() {
   );
 }
 
-export default function Areas() {
+export default function Areas({ estimateHref = "#estimate" }: { estimateHref?: string } = {}) {
   const root = useRef<HTMLElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const pan = useRef<HTMLDivElement>(null);
@@ -461,7 +461,7 @@ export default function Areas() {
               </li>
             </ul>
             <div className="areas-ctas">
-              <a className="btn btn-primary" href="#estimate">
+              <a className="btn btn-primary" href={estimateHref}>
                 Get Free Estimate <Arrow />
               </a>
               <a className="btn areas-phone" href={business.phoneHref}>
@@ -481,7 +481,7 @@ export default function Areas() {
               </a>
             </div>
             <div className="areas-scroll" data-lenis-prevent>
-              <a className="areas-homecard" href="/locations">
+              <a className="areas-homecard" href="/locations/east-hartford-ct">
                 <span className="areas-homecard-icon">
                   <Pin />
                 </span>

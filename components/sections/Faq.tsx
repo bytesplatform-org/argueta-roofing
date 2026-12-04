@@ -35,9 +35,28 @@ function Arrow({ dir }: { dir: "up" | "down" }) {
  * on the right, set large like a page of a book. A red marker slides down
  * the index to the question you are on. Narrow screens: a plain accordion.
  */
-export default function Faq() {
+export default function Faq({
+  items = faqs,
+  id = "faq",
+  hour = "18",
+  title = (
+    <>
+      Common
+      <br />
+      questions
+    </>
+  ),
+  lede = "What building owners and property managers ask before the first roof walk.",
+}: {
+  items?: [string, string][];
+  id?: string;
+  hour?: string;
+  title?: React.ReactNode;
+  lede?: string;
+} = {}) {
+  const faqs = items;
   const root = useRef<HTMLElement>(null);
-  const title = useRef<HTMLHeadingElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
   const marker = useRef<HTMLSpanElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -47,7 +66,7 @@ export default function Faq() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      raiseLines(title.current!);
+      raiseLines(heading.current!);
       riseIn(".faq-top .lede, .faq-q, .faq-panel", root.current!, 0.05);
     }, root);
     return () => ctx.revert();
@@ -93,21 +112,19 @@ export default function Faq() {
   const [q, a] = faqs[active];
 
   return (
-    <section id="faq" ref={root} className="faq-sheet tone-dark" data-hour="18" data-tone="dark" data-bg="#0b1322">
+    <section id={id} ref={root} className="faq-sheet tone-dark" data-hour={hour} data-tone="dark" data-bg="#0b1322">
       <div className="wrap faq">
         <header className="faq-top">
           <div>
             <p className="stamp">
-              <b>18:00</b> Questions
+              <b>{hour}:00</b> Questions
             </p>
-            <h2 ref={title} className="h2">
-              Common
-              <br />
-              questions
+            <h2 ref={heading} className="h2">
+              {title}
             </h2>
           </div>
           <p className="lede">
-            What building owners and property managers ask before the first roof walk. Don&apos;t see yours? Call{" "}
+            {lede} Don&apos;t see yours? Call{" "}
             <a href={business.phoneHref}>{business.phone}</a>.
           </p>
         </header>

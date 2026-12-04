@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
-import { business, faqs, home, places } from "@/lib/content";
+import PageTransition from "@/components/PageTransition";
+import { business, home, places } from "@/lib/content";
+import { arrivalScript } from "@/lib/transition";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -54,16 +56,15 @@ const jsonLd = [
     knowsLanguage: ["en", "es"],
     priceRange: "$$",
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
-  },
 ];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${archivo.variable} ${plexMono.variable} ${serif.variable}`}>
+    <html
+      lang="en"
+      // the arrival script may add pt-in before hydration
+      suppressHydrationWarning
+      className={`${archivo.variable} ${plexMono.variable} ${serif.variable}`}>
       <head>
         {/* a reload starts the day over: the browser must not put the page
             back where it was, so this runs before anything is painted */}
@@ -72,12 +73,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: `history.scrollRestoration="manual";addEventListener("pagehide",function(){scrollTo(0,0)});`,
           }}
         />
+        {/* arriving from another page of the site: open under the cover */}
+        <script dangerouslySetInnerHTML={{ __html: arrivalScript }} />
       </head>
       <body>
         <noscript>
           <style>{`.preloader{display:none}`}</style>
         </noscript>
         {children}
+        <PageTransition />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>

@@ -61,6 +61,20 @@ export function startSmoothScroll(): () => void {
 }
 
 /**
+ * Arriving from another page at /#estimate: the reload-at-top rule has
+ * already put the page at 0, so once the page is free to move, glide to
+ * the anchor the link asked for.
+ */
+export function jumpToHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id || id === "top") return;
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (lenis) lenis.scrollTo(el, { duration: 1.6 });
+  else el.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" });
+}
+
+/**
  * Headline lines stand up from flat, hinged on their baseline, like a sheet
  * being raised on the deck. Returns the tween for timelines that want it.
  */
