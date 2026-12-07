@@ -819,6 +819,17 @@ main,
 .svc-title {
   display: block;
 }
+/* each service's title in both languages; Spanish once the page is translated */
+.svc-lang {
+  display: block;
+}
+.svc-lang[data-lang="es"],
+html.translated-ltr .svc-lang[data-lang="en"] {
+  display: none;
+}
+html.translated-ltr .svc-lang[data-lang="es"] {
+  display: block;
+}
 .svc-part,
 .svc-ch {
   display: inline-block;

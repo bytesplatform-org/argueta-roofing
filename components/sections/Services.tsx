@@ -125,21 +125,27 @@ export default function Services() {
                   {s.n} / 0{services.length}
                 </span>
               </p>
-              <h3 aria-label={`${s.title}, ${s.es}`}>
-                <span className="svc-title" aria-hidden="true">
-                  {s.title.split(" ").map((w, wi) => (
-                    <span key={wi} className="svc-word">
-                      {Array.from(w).map((c, ci) => (
-                        <span key={ci} className="svc-ch">
-                          {c}
+              <h3 aria-label={`${s.title}, ${s.es}`} className="notranslate" translate="no">
+                {/* both languages, one shown: Google Translate would turn
+                    the letter-by-letter title into nonsense */}
+                {([["en", s.title, s.es], ["es", s.es, s.title]] as const).map(([lang, big, small]) => (
+                  <span key={lang} className="svc-lang" data-lang={lang} lang={lang} aria-hidden="true">
+                    <span className="svc-title">
+                      {big.split(" ").map((w, wi) => (
+                        <span key={wi} className="svc-word">
+                          {Array.from(w).map((c, ci) => (
+                            <span key={ci} className="svc-ch">
+                              {c}
+                            </span>
+                          ))}
                         </span>
                       ))}
                     </span>
-                  ))}
-                </span>
-                <span className="svc-es svc-m" lang="es" aria-hidden="true">
-                  <span className="svc-part">{s.es}</span>
-                </span>
+                    <span className="svc-es svc-m" lang={lang === "en" ? "es" : "en"}>
+                      <span className="svc-part">{small}</span>
+                    </span>
+                  </span>
+                ))}
               </h3>
               <div className="svc-m">
                 <p className="muted svc-part">{s.lead}</p>

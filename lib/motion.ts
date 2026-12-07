@@ -2,6 +2,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { reducedMotion } from "./gl/stage";
+import { isSpanish } from "./lang";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -51,8 +52,30 @@ export function startSmoothScroll(): () => void {
     else target.scrollIntoView({ behavior: "smooth" });
   };
   document.addEventListener("click", onAnchor);
+
+  // ScrollTrigger measures on load and on window resize only. When the page
+  // changes height under it (Google Translate swapping Spanish in as the
+  // copy scrolls into view, late images), the pins start and end in the
+  // wrong places: a section snaps to the top, or runs the wrong way first.
+  // So measure again whenever the document settles at a new height.
+  let height = document.body.scrollHeight;
+  let settle = 0;
+  const ro = new ResizeObserver(() => {
+    const h = document.body.scrollHeight;
+    if (Math.abs(h - height) < 2) return;
+    height = h;
+    clearTimeout(settle);
+    settle = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+      height = document.body.scrollHeight;
+    }, 200);
+  });
+  ro.observe(document.body);
+
   return () => {
     cancelled = true;
+    ro.disconnect();
+    clearTimeout(settle);
     document.removeEventListener("click", onAnchor);
     gsap.ticker.remove(tick);
     lenis?.destroy();
@@ -80,22 +103,28 @@ export function jumpToHash() {
  */
 export function raiseLines(el: HTMLElement, opts: { scroll?: boolean; delay?: number } = {}) {
   if (reducedMotion()) return null;
-  const split = SplitText.create(el, { type: "lines", linesClass: "raise-line" });
-  gsap.set(el, { perspective: 900 });
-  return gsap.from(split.lines, {
+  const from = {
     rotationX: -88,
     yPercent: 30,
     opacity: 0,
     transformOrigin: "50% 100%",
     duration: 1.25,
     ease: "expo.out",
-    stagger: 0.09,
     delay: opts.delay ?? 0,
     scrollTrigger: opts.scroll === false ? undefined : { trigger: el, start: "top 85%", once: true },
-  });
+  };
+  // In Spanish the heading stands up whole. Google Translate reaches each
+  // part of the page only as it is scrolled near, so lines split from the
+  // English would be translated one by one (garbled, and broken at the
+  // wrong widths), and splitting after it arrives cannot be timed.
+  if (isSpanish()) {
+    gsap.set(el, { transformPerspective: 900 });
+    return gsap.from(el, { ...from, rotationX: -50 });
+  }
+  const split = SplitText.create(el, { type: "lines", linesClass: "raise-line" });
+  gsap.set(el, { perspective: 900 });
+  return gsap.from(split.lines, { ...from, stagger: 0.09 });
 }
-
-/** Fade-and-rise for supporting copy as it enters. */
 export function riseIn(targets: gsap.TweenTarget, trigger: Element, stagger = 0.06) {
   if (reducedMotion()) return;
   gsap.from(targets, {
