@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 export { gsap, ScrollTrigger, SplitText, reducedMotion };
 
-type LenisLike = { raf(t: number): void; stop(): void; start(): void; destroy(): void; on(e: "scroll", cb: () => void): void; scrollTo(t: number | string | HTMLElement, o?: object): void };
+type LenisLike = { resize(): void; raf(t: number): void; stop(): void; start(): void; destroy(): void; on(e: "scroll", cb: () => void): void; scrollTo(t: number | string | HTMLElement, o?: object): void };
 let lenis: LenisLike | null = null;
 let locked = false;
 
@@ -53,7 +53,7 @@ export function startSmoothScroll(): () => void {
   };
   document.addEventListener("click", onAnchor);
 
-  // ScrollTrigger measures on load and on window resize only. When the page
+  // ScrollTrigger (and Lenis) measure on load and on window resize only. When the page
   // changes height under it (Google Translate swapping Spanish in as the
   // copy scrolls into view, late images), the pins start and end in the
   // wrong places: a section snaps to the top, or runs the wrong way first.
@@ -65,8 +65,12 @@ export function startSmoothScroll(): () => void {
     if (Math.abs(h - height) < 2) return;
     height = h;
     clearTimeout(settle);
+    // the smooth scroll keeps its own limit too: left stale, the wheel stops
+    // short of the new bottom and pulls back there after a scrollbar drag
+    lenis?.resize();
     settle = window.setTimeout(() => {
       ScrollTrigger.refresh();
+      lenis?.resize();
       height = document.body.scrollHeight;
     }, 200);
   });

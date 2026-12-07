@@ -2607,9 +2607,15 @@ html.translated-ltr .svc-lang[data-lang="es"] {
 .skiptranslate iframe {
   display: none !important;
 }
-/* and its pale blue hover box off the type */
-.goog-text-highlight {
+/* and its pale blue hover box off the type. Older versions mark it
+   .goog-text-highlight; current ones put an obfuscated VIpgJd-… class on
+   the <font> wrappers it translates into, the only <font>s on this site */
+html .goog-text-highlight,
+html.translated-ltr font,
+html.translated-ltr font[class],
+html [class*="VIpgJd-yAWNEb"] {
   background: none !important;
+  background-color: transparent !important;
   box-shadow: none !important;
 }
 body {
