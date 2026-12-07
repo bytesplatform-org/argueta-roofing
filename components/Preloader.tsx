@@ -5,6 +5,7 @@ import { business } from "@/lib/content";
 import { gsap, jumpToHash, lockScroll, reducedMotion } from "@/lib/motion";
 import { raiseCurtain, whenHeroReady } from "@/lib/preloader";
 import { arriving, holdCover, whenRevealed } from "@/lib/transition";
+import { isSpanish, whenTranslated } from "@/lib/lang";
 
 const STRIPS = 6;
 const MIN = 1.5; // seconds: never a flash, even from cache
@@ -26,13 +27,20 @@ export default function Preloader() {
     const inner = el.querySelector<SVGPathElement>(".pl-inner")!;
     const seam = el.querySelector<HTMLElement>(".pl-seam")!;
 
+    // the cover is kept out of Google Translate (it would swap the words
+    // mid-count), so it speaks Spanish itself
+    if (isSpanish()) {
+      el.setAttribute("aria-label", "Cargando");
+      el.querySelector("[data-pl-label]")!.textContent = "Cargando";
+    }
+
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
 
     // from another page of the site: the page transition's courses stand in
     // for the count, held until the stage is ready
     if (arriving()) {
-      holdCover(Promise.all([whenHeroReady, document.fonts?.ready]));
+      holdCover(Promise.all([whenHeroReady, document.fonts?.ready, whenTranslated()]));
       whenRevealed().then(() => {
         raiseCurtain();
         jumpToHash();
@@ -45,7 +53,9 @@ export default function Preloader() {
 
     let ready = false;
     Promise.race([
-      Promise.all([whenHeroReady, document.fonts?.ready]),
+      // in Spanish the count also waits for the page to be translated, so
+      // the cover never comes off over English
+      Promise.all([whenHeroReady, document.fonts?.ready, whenTranslated()]),
       new Promise((r) => setTimeout(r, MAX * 1000)),
     ]).then(() => (ready = true));
 
@@ -110,7 +120,7 @@ export default function Preloader() {
   if (gone) return null;
 
   return (
-    <div ref={root} className="preloader" role="status" aria-label="Loading">
+    <div ref={root} className="preloader notranslate" translate="no" role="status" aria-label="Loading">
       <div className="pl-strips" aria-hidden="true">
         {Array.from({ length: STRIPS }, (_, i) => (
           <i key={i} />
@@ -131,7 +141,9 @@ export default function Preloader() {
           </span>
         </div>
 
-        <p className="mono pl-fade pl-bl">Loading</p>
+        <p className="mono pl-fade pl-bl" data-pl-label>
+          Loading
+        </p>
         <p className="pl-fade pl-br">
           <span ref={time}>0</span>
           <span className="pl-unit">%</span>

@@ -627,7 +627,7 @@ main,
 }
 .hero-big {
   display: grid;
-  font-size: clamp(60px, 14.2vw, 300px);
+  font-size: calc(clamp(60px, 14.2vw, 300px) * var(--fit, 1));
   font-weight: 700;
   font-stretch: 125%;
   line-height: 0.84;
@@ -2595,6 +2595,11 @@ main,
 #goog-gt-tt,
 .skiptranslate iframe {
   display: none !important;
+}
+/* and its pale blue hover box off the type */
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
 }
 body {
   top: 0 !important;

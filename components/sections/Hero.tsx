@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { business } from "@/lib/content";
+import { isSpanish } from "@/lib/lang";
 import { getStage } from "@/lib/gl/stage";
 import { createStormPass, type StormPass } from "@/lib/gl/passes/storm";
 import { gsap, reducedMotion, ScrollTrigger } from "@/lib/motion";
@@ -10,6 +11,23 @@ import { markHeroReady, whenCurtainUp } from "@/lib/preloader";
 import { ArrowRight, Phone } from "../icons";
 
 const IMAGE = "/images/work/membrane-field-clouds.jpg";
+
+/**
+ * The headline is ours in both languages: Google Translate reads the two
+ * lines as one sentence and runs it far past the edge, and the canvas copy
+ * would not follow its swap anyway.
+ */
+const HEADLINE = { en: ["Rain stays", "outside."], es: ["La lluvia,", "afuera."] };
+
+/** shrink the type if a line would run past the edge (long words, narrow screens) */
+function fitHeadline(big: HTMLElement, lines: HTMLElement[]) {
+  const fit = parseFloat(big.style.getPropertyValue("--fit")) || 1;
+  const widest = Math.max(...lines.map((l) => l.offsetWidth));
+  const room = big.clientWidth;
+  if (!widest || !room) return;
+  const next = Math.min(1, (fit * room) / widest);
+  if (Math.abs(next - fit) > 0.005) big.style.setProperty("--fit", next.toFixed(3));
+}
 
 const STRETCH: Record<string, string> = {
   "100%": "normal",
@@ -69,17 +87,22 @@ export default function Hero() {
     const pass = stage ? createStormPass(section, IMAGE) : null;
     const remove = pass ? stage!.add(pass) : null;
     const lines = Array.from(big.current!.querySelectorAll<HTMLElement>(".hero-line"));
+    if (isSpanish()) {
+      HEADLINE.es.forEach((t, i) => (lines[i].textContent = t));
+      big.current!.lang = "es";
+    }
 
-    const repaint = () => pass && paintHeadline(pass, section, lines);
-    const ro = new ResizeObserver(repaint);
-
+    const repaint = () => {
+      fitHeadline(big.current!, lines);
+      if (pass) paintHeadline(pass, section, lines);
+    };
+    // the type's own metrics decide the fit, so measure again once it is in
+    document.fonts?.ready.then(() => live && repaint());
     // the preloader waits for the picture; the intro waits for the preloader
     let live = true;
+    const ro = new ResizeObserver(repaint);
     const pictured = (pass ? pass.ready : Promise.resolve()).then(() => {
-      if (live) {
-        repaint();
-        ro.observe(section);
-      }
+      if (live) repaint();
       markHeroReady();
     });
 
@@ -157,6 +180,7 @@ export default function Hero() {
       }
     }, section);
 
+    ro.observe(section);
     ScrollTrigger.refresh();
     return () => {
       live = false;
@@ -190,9 +214,9 @@ export default function Hero() {
           <span className="hero-kicker mono">
             <b>07:00</b> Commercial roofing, demolition and asbestos removal in East Hartford, CT
           </span>
-          <span ref={big} className="hero-big">
-            <span className="hero-line">Rain stays</span>
-            <span className="hero-line hero-line-2">outside.</span>
+          <span ref={big} className="hero-big notranslate" translate="no">
+            <span className="hero-line">{HEADLINE.en[0]}</span>
+            <span className="hero-line hero-line-2">{HEADLINE.en[1]}</span>
           </span>
         </h1>
         <div className="hero-base">

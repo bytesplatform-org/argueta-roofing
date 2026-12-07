@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { whenTranslated } from "@/lib/lang";
 import { gsap, lockScroll, reducedMotion } from "@/lib/motion";
 import { arriving, coverHold, markRevealed, NOTE } from "@/lib/transition";
 
@@ -24,10 +25,9 @@ function destination(e: MouseEvent): URL | null {
 function heroLoaded(): Promise<unknown> {
   const img = document.querySelector<HTMLImageElement>(".pg-hero-media img");
   const loaded = img && !img.complete ? new Promise((r) => img.addEventListener("load", r, { once: true })) : null;
-  return Promise.race([
-    Promise.all([loaded, document.fonts?.ready]),
-    new Promise((r) => setTimeout(r, 1400)),
-  ]);
+  const pictured = Promise.race([Promise.all([loaded, document.fonts?.ready]), new Promise((r) => setTimeout(r, 1400))]);
+  // in Spanish, not before the page is: English never shows under the courses
+  return Promise.all([pictured, whenTranslated()]);
 }
 
 /**
