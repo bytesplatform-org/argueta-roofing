@@ -31,10 +31,18 @@ export default function LanguageToggle() {
   }, []);
 
   const set = (lang: "en" | "es") => {
+    // Google Translate writes its own copy of googtrans on the parent domain
+    // (.example.com when served from www.example.com). One left there keeps
+    // the page in Spanish, so clear every level before setting ours.
     const host = location.hostname;
-    const value = lang === "es" ? "/en/es" : "/en/en";
-    document.cookie = `googtrans=${value}; path=/`;
-    document.cookie = `googtrans=${value}; path=/; domain=${host}`;
+    const parts = host.split(".");
+    const domains = ["", host];
+    for (let i = 0; i < parts.length - 1; i++) domains.push(`.${parts.slice(i).join(".")}`);
+    for (const d of domains) {
+      document.cookie = `googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT${d ? `; domain=${d}` : ""}`;
+    }
+    // no cookie at all is English, the page's own language
+    if (lang === "es") document.cookie = "googtrans=/en/es; path=/";
     location.reload();
   };
 
