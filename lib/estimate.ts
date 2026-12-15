@@ -1,11 +1,15 @@
-"use server";
+import { formatPhone } from "@/lib/phone";
 
 /**
- * The estimate request. The form posts here; a valid request is forwarded as
- * JSON to LEAD_WEBHOOK_URL (a GoHighLevel "Inbound Webhook" workflow trigger,
- * or any endpoint that takes a POST). Bots are turned away by a hidden field
- * and by a minimum time on the form.
+ * The estimate request and the chat question. Both are checked here, then sent
+ * to Web3Forms, which emails them to the address the access key belongs to.
+ * This runs in the browser on purpose: Web3Forms refuses posts from a server
+ * on its free plan. The key is public by design; it can only send to its owner.
+ * Bots are turned away by a hidden field and by a minimum time on the form.
  */
+
+const ENDPOINT = "https://api.web3forms.com/submit";
+const ACCESS_KEY = "8fec9436-a768-4cfa-9c43-d08855591cf9";
 
 export type EstimateField = "name" | "phone" | "email" | "address";
 export type EstimateState = {
@@ -41,41 +45,36 @@ export async function requestEstimate(_prev: EstimateState, fd: FormData): Promi
   const started = Number(fd.get("t"));
   if (text(fd, "website") || !started || Date.now() - started < 3000) return { status: "sent", first: "" };
 
-  const lead = {
-    ...v,
-    phone: `+1${digits}`,
-    first_name: v.name.split(/\s+/)[0],
-    last_name: v.name.split(/\s+/).slice(1).join(" "),
+  const ok = await send({
+    subject: `Estimate request from ${v.name}`,
+    name: v.name,
+    phone: formatPhone(digits),
+    // when given, replying to the notification replies to the customer
+    ...(v.email && { email: v.email }),
+    address: v.address,
+    needs: v.service || "Not specified",
+    message: v.message || "None",
+    "ok to text": v.sms,
     source: "Website estimate form",
-    submitted_at: new Date().toISOString(),
-  };
-
-  if (!(await forward(lead))) return { status: "failed", values: v };
-  return { status: "sent", first: lead.first_name };
+  });
+  if (!ok) return { status: "failed", values: v };
+  return { status: "sent", first: v.name.split(/\s+/)[0] };
 }
 
-/** Sends a lead on to LEAD_WEBHOOK_URL. False when it could not be delivered. */
-async function forward(lead: Record<string, string>): Promise<boolean> {
-  const url = process.env.LEAD_WEBHOOK_URL;
-  if (!url) {
-    if (process.env.NODE_ENV !== "production") {
-      console.info("[lead] LEAD_WEBHOOK_URL is not set; request not forwarded.");
-      return true;
-    }
-    console.error("[lead] LEAD_WEBHOOK_URL is not set.");
-    return false;
-  }
+/** Sends the fields through Web3Forms. False when they could not be delivered. */
+async function send(fields: Record<string, string>): Promise<boolean> {
   try {
-    const res = await fetch(url, {
+    const res = await fetch(ENDPOINT, {
       method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(lead),
-      signal: AbortSignal.timeout(10_000),
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ access_key: ACCESS_KEY, ...fields }),
+      signal: AbortSignal.timeout(15_000),
     });
-    if (!res.ok) throw new Error(`webhook ${res.status}`);
+    const body = await res.json().catch(() => null);
+    if (!res.ok || !body?.success) throw new Error(`Web3Forms ${res.status}`);
     return true;
   } catch (err) {
-    console.error("[lead] forward failed:", (err as Error).message);
+    console.error("[form] not sent:", (err as Error).message);
     return false;
   }
 }
@@ -109,13 +108,13 @@ export async function askQuestion(_prev: QuestionState, fd: FormData): Promise<Q
   if (text(fd, "website") || !started || Date.now() - started < 2000) return { status: "sent", first: "" };
 
   const first = v.name.split(/\s+/)[0];
-  const ok = await forward({
-    ...v,
-    phone: `+1${digits}`,
-    first_name: first,
-    last_name: v.name.split(/\s+/).slice(1).join(" "),
+  const ok = await send({
+    subject: `Website question from ${v.name}`,
+    name: v.name,
+    phone: formatPhone(digits),
+    message: v.message,
+    "ok to text": v.sms,
     source: "Website chat",
-    submitted_at: new Date().toISOString(),
   });
   if (!ok) return { status: "failed" };
   return { status: "sent", first, phone: v.phone, message: v.message, sms: v.sms === "yes" };

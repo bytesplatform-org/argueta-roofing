@@ -41,7 +41,7 @@ function inHours() {
 
 /**
  * Ask a question, get a text back. A small panel off the corner, in the
- * site's own navy, that sends the question to the same lead webhook as the
+ * site's own navy, that sends the question to the same inbox as the
  * estimate form.
  */
 export default function ChatWidget() {
