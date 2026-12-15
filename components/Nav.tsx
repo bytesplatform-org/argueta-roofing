@@ -189,6 +189,11 @@ export default function Nav() {
             ))}
           </nav>
           <aside className="deck-side">
+            {/* only where the header has no room for it */}
+            <div className="deck-lang">
+              <p className="mono deck-label">Language</p>
+              <LanguageToggle />
+            </div>
             <div>
               <p className="mono deck-label">Call or text</p>
               <a className="deck-phone" href={business.phoneHref}>
@@ -197,7 +202,10 @@ export default function Nav() {
             </div>
             <div>
               <p className="mono deck-label">Email</p>
-              <a href={`mailto:${business.email}`}>{business.email}</a>
+              {/* Google Translate rewrites the address itself in Spanish */}
+              <a className="notranslate" translate="no" href={`mailto:${business.email}`}>
+                {business.email}
+              </a>
             </div>
             <div>
               <p className="mono deck-label">Hours</p>

@@ -47,7 +47,10 @@ export default async function Footer() {
                 <a href={business.phoneHref}>{business.phone}</a>
               </li>
               <li>
-                <a href={`mailto:${business.email}`}>{business.email}</a>
+                {/* Google Translate rewrites the address itself in Spanish */}
+                <a className="notranslate" translate="no" href={`mailto:${business.email}`}>
+                  {business.email}
+                </a>
               </li>
               <li>English · Español</li>
             </ul>

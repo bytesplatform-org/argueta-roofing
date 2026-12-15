@@ -537,6 +537,27 @@ main,
   font-weight: 600;
   color: var(--on-dark);
 }
+/* the language switch moves in here when the header drops it (.nav-lang) */
+.deck-lang {
+  display: none;
+}
+.deck-lang .lang {
+  /* a full-size tap target without moving the text off the column */
+  min-height: 44px;
+  margin-block: -8px;
+  padding-right: 24px;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--on-dark);
+  opacity: 1;
+  text-align: left;
+}
+@media (max-width: 900px) {
+  .deck-lang {
+    display: block;
+  }
+}
 .deck-side ul {
   display: grid;
   gap: 4px;
@@ -2601,8 +2622,10 @@ html.translated-ltr .svc-lang[data-lang="es"] {
   }
 }
 
-/* google translate: keep its banner out of the layout */
+/* google translate: keep its banner out of the layout, and its loading
+   circle (VIpgJd-ZVi9od-aZ2wEe…) off the logo */
 .goog-te-banner-frame,
+body > [class*="VIpgJd-ZVi9od-aZ2wEe"],
 #goog-gt-tt,
 .skiptranslate iframe {
   display: none !important;
@@ -2788,6 +2811,12 @@ html.is-locked {
   justify-items: end;
   gap: 14px;
   color: var(--on-dark);
+  /* the closed panel still holds its space: let taps through to the page */
+  pointer-events: none;
+}
+.chat-launch,
+.chat[data-open="true"] .chat-panel {
+  pointer-events: auto;
 }
 .chat-launch {
   position: relative;
