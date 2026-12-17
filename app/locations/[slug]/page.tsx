@@ -60,8 +60,8 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
         image={l.photo}
         alt="Argueta Roofing crew on a flat roof job"
         stamp={mi === 0 ? "Home" : `${mi} mi`}
-        label={`${group.title} · ${l.name}, ${state}`}
-        title={l.name}
+        label={`${group.region} · ${l.name}, ${state}`}
+        title={l.h1 ?? `Commercial Roofing in ${l.name}, ${state}`}
         lede={l.lede}
       >
         <a className="btn btn-primary" href="/#estimate">
@@ -167,7 +167,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
                   <b>15:00</b> {group.note}
                 </p>
                 <h2 className="h2" data-raise>
-                  Also in {group.title}
+                  Also in {group.region}
                 </h2>
               </div>
               <a className="link" href="/locations">
@@ -196,7 +196,11 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
         </section>
       </div>
 
-      <PageCta title={`Planning a Project in ${l.name}?`} body="Get a free, no-pressure estimate from Argueta Roofing." />
+      <PageCta
+        title={`Need a Commercial Roof Replacement in ${l.name}?`}
+        body="Get a free, no-pressure commercial roofing estimate from Argueta Roofing."
+        button="Get My Free Estimate"
+      />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </PageFrame>
   );

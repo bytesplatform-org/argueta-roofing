@@ -47,11 +47,12 @@ export default function Work() {
               <b>14:00</b> Recent work
             </p>
             <h2 ref={title} className="h2">
-              Straight from our job sites
+              Recent Commercial Roofing Projects
             </h2>
           </div>
           <p className="lede muted" style={{ maxWidth: 26 + "em" }}>
-            Real photos from roofs we&apos;ve torn off, rebuilt, and finished. Drag the reel, or keep scrolling.
+            Real photos from commercial flat roofs we&apos;ve torn off, rebuilt, and finished across Connecticut. Drag through, or
+            open the full gallery.
           </p>
         </div>
         <div ref={strip} className="strip" aria-label="Job site photos">

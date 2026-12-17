@@ -22,20 +22,22 @@ export default function Estimate() {
       <div className="wrap estimate">
         <div className="estimate-copy">
           <p className="stamp">
-            <b>19:00</b> Free estimate
+            <b>19:00</b> Request Your Free Commercial Roofing Estimate
           </p>
           <h2 ref={title} className="h2">
-            Let&apos;s look at your roof
+            Get a Free Commercial Roof Inspection &amp; Estimate
           </h2>
           <p className="lede">
-            Send the address and a few details. We&apos;ll schedule an on-site inspection and get you a written estimate.
+            Send the address and a few details. We&apos;ll schedule an on-site roof inspection and send a written,
+            itemized estimate for the repair or replacement.
           </p>
           <a className="big-phone" href={business.phoneHref}>
             {business.phone}
           </a>
           <ul className="ticks">
-            <li>Free written estimates, no obligation</li>
-            <li>English and Spanish</li>
+            <li>Free on-site roof inspections and written estimates</li>
+            <li>English &amp; Spanish</li>
+            <li>No obligation</li>
             <li>{business.hours}</li>
           </ul>
         </div>

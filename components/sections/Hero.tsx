@@ -13,11 +13,14 @@ import { ArrowRight, Phone } from "../icons";
 const IMAGE = "/images/work/membrane-field-clouds.jpg";
 
 /**
- * The headline is ours in both languages: Google Translate reads the two
+ * The headline is ours in both languages: Google Translate reads the three
  * lines as one sentence and runs it far past the edge, and the canvas copy
  * would not follow its swap anyway.
  */
-const HEADLINE = { en: ["Rain stays", "outside."], es: ["La lluvia,", "afuera."] };
+const HEADLINE = {
+  en: ["Commercial Roofing", "Contractor in", "East Hartford, CT"],
+  es: ["Contratista de", "techos comerciales", "en East Hartford, CT"],
+};
 
 /** shrink the type if a line would run past the edge (long words, narrow screens) */
 function fitHeadline(big: HTMLElement, lines: HTMLElement[]) {
@@ -77,7 +80,7 @@ function paintHeadline(pass: StormPass, section: HTMLElement, lines: HTMLElement
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
   const media = useRef<HTMLDivElement>(null);
-  const big = useRef<HTMLSpanElement>(null);
+  const big = useRef<HTMLHeadingElement>(null);
   const shell = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -136,7 +139,7 @@ export default function Hero() {
         }, [], 0.85);
         intro.to(hand, {
           t: 1,
-          duration: 1.5,
+          duration: 1.9,
           ease: "power1.inOut",
           onUpdate: () => {
             if (path.length < 2) return;
@@ -181,6 +184,9 @@ export default function Hero() {
     }, section);
 
     ro.observe(section);
+    // the copy below can change height on its own (Spanish arriving) and
+    // push the headline up, so the painted one has to follow
+    ro.observe(section.querySelector(".hero-base")!);
     ScrollTrigger.refresh();
     return () => {
       live = false;
@@ -210,19 +216,23 @@ export default function Hero() {
             <span className="hint-coarse">Drag across the glass to wipe it</span>
           </p>
         </div>
-        <h1 className="hero-title">
-          <span className="hero-kicker mono">
-            <b>07:00</b> Commercial roofing, demolition and asbestos removal in East Hartford, CT
-          </span>
-          <span ref={big} className="hero-big notranslate" translate="no">
-            <span className="hero-line">{HEADLINE.en[0]}</span>
-            <span className="hero-line hero-line-2">{HEADLINE.en[1]}</span>
-          </span>
-        </h1>
+        <div className="hero-title">
+          <p className="hero-kicker mono">
+            <b>07:00</b> Commercial roofs built to hold for decades
+          </p>
+          {/* the spaces keep the lines apart for search and screen readers */}
+          <h1 ref={big} className="hero-big notranslate" translate="no">
+            <span className="hero-line">{HEADLINE.en[0]}</span>{" "}
+            <span className="hero-line hero-line-2">{HEADLINE.en[1]}</span>{" "}
+            <span className="hero-line">{HEADLINE.en[2]}</span>
+          </h1>
+        </div>
         <div className="hero-base">
           <p className="hero-lede">
-            Flat and low-slope roofs installed, repaired and replaced by a crew that picks up the phone six days a week,
-            across Connecticut and New England.
+            Argueta Roofing is a commercial roofing contractor based in East Hartford, CT. We replace, install, and repair
+            flat and low-slope roofs (TPO, EPDM, and PVC), handle full tear-offs and demolition, and remove
+            asbestos-containing materials, with a crew that picks up the phone six days a week across Connecticut and New
+            England.
           </p>
           <ul className="hero-facts mono">
             <li>Free written estimates</li>
@@ -231,7 +241,7 @@ export default function Hero() {
           </ul>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#estimate">
-              Get a free estimate <ArrowRight />
+              Get My Free Roofing Estimate <ArrowRight />
             </a>
             <a className="btn btn-ghost" href={business.phoneHref}>
               <Phone /> {business.phone}

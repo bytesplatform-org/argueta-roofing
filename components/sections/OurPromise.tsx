@@ -68,7 +68,7 @@ export default function OurPromise() {
           Not a drop gets through
         </h2>
         <p className="lede">
-          We stand behind every roof we build. A roof is only as good as its details: the flashings, the drains, the curbs, the edges. We take the time to get
+          We stand behind every roof we build. A commercial flat roof is only as good as its details: the flashings, the drains, the curbs, the edges. We take the time to get
           those right, we tell you plainly what we found, and if something we installed isn&apos;t right, we come back and fix
           it.
         </p>

@@ -33,6 +33,10 @@ export default function Services() {
     // bottom (letters of the title closer together than the lines), so a
     // service arrives and leaves as a wave, and the wave runs backwards on
     // the way back up
+    // every piece holds still while the service is up (|d| < HOLD - its
+    // stagger), and is fully out by half way to the next one
+    const HOLD = 0.14;
+    const RAMP = 0.2;
     const parts = items.map((el) => {
       const list = Array.from(el.querySelectorAll<HTMLElement>(".svc-part, .svc-ch, .svc-rule"));
       let at = 0;
@@ -42,13 +46,11 @@ export default function Services() {
         return o;
       });
       const mid = at / 2;
-      return list.map((p, k) => ({ el: p, c: mid - offs[k], kind: p.classList.contains("svc-ch") ? 1 : p.classList.contains("svc-rule") ? 2 : 0 }));
+      // a long title must not stretch the wave past the hold, or its first
+      // and last pieces would never come to rest
+      const fit = Math.min(1, (HOLD - 0.02) / mid);
+      return list.map((p, k) => ({ el: p, c: (mid - offs[k]) * fit, kind: p.classList.contains("svc-ch") ? 1 : p.classList.contains("svc-rule") ? 2 : 0 }));
     });
-    // every piece holds still while the service is up (|d| < HOLD - its
-    // stagger), and is fully out by half way to the next one
-    const HOLD = 0.14;
-    const RAMP = 0.2;
-
     const show = (p: number) => {
       items.forEach((el, i) => {
         const d = p - i;
@@ -108,11 +110,11 @@ export default function Services() {
           <b>08:00</b> What we do
         </p>
         <h2 ref={title} className="h2">
-          Three services, one accountable crew
+          Commercial Roofing, Demolition &amp; Asbestos Removal from One Crew
         </h2>
         <p className="lede">
-          Roofing, demolition, and asbestos removal often show up on the same job. We handle all three ourselves, so the
-          tear-off, the cleanup, and the new roof run on one schedule with one point of contact.
+          Commercial roofing, demolition, and asbestos removal often show up on the same job. We handle all three ourselves,
+          so the tear-off, the cleanup, and the new flat roof run on one schedule with one point of contact.
         </p>
       </div>
       </div>

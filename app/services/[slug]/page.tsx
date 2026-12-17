@@ -21,8 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
   if (!s) return {};
-  const title = `${s.title} / ${s.es} | Argueta Roofing`;
-  const description = serviceDetails[slug].description;
+  const { title, description } = serviceDetails[slug];
   return {
     title,
     description,
@@ -44,9 +43,14 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   const s = services.find((x) => x.slug === slug);
   if (!s) notFound();
   const d = serviceDetails[slug];
-  const name = s.title.toLowerCase();
+  const faqs = shared.faqs(d.howLong);
   const related = services.filter((x) => x.slug !== slug);
 
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  };
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -60,7 +64,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
   return (
     <PageFrame>
-      <PageHero image={d.hero} alt={`${s.title} / ${s.es}`} stamp={s.n} label={`Service · ${s.es}`} title={s.title} lede={s.lead}>
+      <PageHero image={d.hero} alt={`${s.title} / ${s.es}`} stamp={s.n} label={d.eyebrow} title={s.title} es={s.es} lede={s.lead}>
         <a className="btn btn-primary" href="/#estimate">
           Get a free estimate <ArrowRight />
         </a>
@@ -78,7 +82,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 <b>08:00</b> The work
               </p>
               <h2 className="h2" data-raise>
-                A premium take on {name}
+                {d.introTitle}
               </h2>
               <div className="svc-intro-body" data-rise>
                 {d.intro.map((p, i) => (
@@ -91,8 +95,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             <aside className="svc-ask">
               <div className="post-ask">
                 <p className="mono">Free estimate</p>
-                <h3 className="h3">{shared.ask.title}</h3>
-                <p>{shared.ask.body}</p>
+                <h3 className="h3">{d.ask.title}</h3>
+                <p>{d.ask.body}</p>
                 <a className="btn btn-primary" href="/#estimate">
                   Get a free estimate <ArrowRight />
                 </a>
@@ -100,7 +104,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                   or call {business.phone}
                 </a>
                 <ul className="svc-ask-points">
-                  {shared.ask.points.map((p) => (
+                  {[shared.points[0], ...d.badges, shared.points[1]].map((p) => (
                     <li key={p}>
                       <Check />
                       {p}
@@ -110,7 +114,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               </div>
               <div className="svc-serving">
                 <p className="mono">{shared.serving.title}</p>
-                <p>{shared.serving.body}</p>
+                <p>{d.serving ?? shared.serving.body}</p>
               </div>
             </aside>
           </div>
@@ -126,7 +130,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 <b>10:00</b> Included
               </p>
               <h2 className="h2" data-raise>
-                {shared.essentialsTitle}
+                {d.essentialsTitle}
               </h2>
             </header>
             <ul className="svc-ess-list" data-rise>
@@ -151,7 +155,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 <b>12:00</b> How it runs
               </p>
               <h2 className="h2" data-raise>
-                {shared.stepsTitle}
+                {d.stepsTitle}
               </h2>
             </div>
             <ol className="laps" data-rise>
@@ -223,7 +227,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       </div>
 
       <div className="pg-shell">
-        <Faq items={shared.faqs(name)} id="questions" hour="17" title="Questions, answered" />
+        <Faq items={faqs} id="questions" hour="17" title="Questions, answered" />
       </div>
 
       {/* the other two */}
@@ -266,7 +270,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </section>
       </div>
 
-      <PageCta title={`Get a free estimate for ${name}`} body={shared.cta.body} />
+      <PageCta title={d.cta.title} body={d.cta.body} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </PageFrame>
   );

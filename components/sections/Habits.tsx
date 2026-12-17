@@ -142,9 +142,12 @@ export default function Habits() {
             <b>10:00</b> Why Argueta
           </p>
           <h2 ref={title} className="why-title">
-            Built on the roof. Run like a business.
+            Why Property Owners Choose Our Commercial Roofing Crew
           </h2>
-          <p className="lede">Six habits that shape every job we take on, from the first roof walk to the last seam check.</p>
+          <p className="lede">
+            Built on the roof, run like a business: six habits that shape every commercial roofing job, from the first roof
+            walk to the last seam check.
+          </p>
         </div>
 
         <div className="wrap why-mid">

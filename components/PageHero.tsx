@@ -10,6 +10,7 @@ export default function PageHero({
   stamp,
   label,
   title,
+  es,
   lede,
   children,
   compact,
@@ -19,10 +20,14 @@ export default function PageHero({
   stamp: string;
   label: string;
   title: string;
+  /** the Spanish name, set after the title; dropped once the page itself is in Spanish */
+  es?: string;
   lede?: string;
   children?: React.ReactNode;
   compact?: boolean;
 }) {
+  const length = title.length + (es ? es.length + 3 : 0);
+  const size = length > 44 ? "s" : length > 22 ? "m" : undefined;
   return (
     <div className="pg-shell">
       <section
@@ -41,8 +46,14 @@ export default function PageHero({
           <p className="stamp" data-hero-in>
             <b>{stamp}</b> {label}
           </p>
-          <h1 className="display pg-hero-title" data-hero-title>
+          <h1 className="display pg-hero-title" data-size={size} data-hero-title>
             {title}
+            {es && (
+              <span className="pg-hero-es notranslate" translate="no" lang="es">
+                {" / "}
+                <span>{es}</span>
+              </span>
+            )}
           </h1>
           {(lede || children) && (
             <div className="pg-hero-base">

@@ -1,6 +1,6 @@
 /**
- * The service-area pages, word for word from the client's current site
- * (argueta-roofing.com/locations, scraped December 2026). The photos are
+ * The service-area pages. The copy follows the keyword and on-page content
+ * plan of December 17, 2026; the rest is the client's earlier site. The photos are
  * the crew's own job-site shots; they are not tied to a particular city.
  */
 
@@ -11,6 +11,8 @@ export type Location = {
   name: string;
   title: string;
   description: string;
+  /** only where the page must not use "Commercial Roofing in {city}" */
+  h1?: string;
   lede: string;
   body: string[];
   highlights: string[];
@@ -19,20 +21,22 @@ export type Location = {
 };
 
 export const locationsPage = {
-  title: "Service Areas | Argueta Roofing",
+  title: "Commercial Roofing Service Areas: CT, MA, RI & NY | Argueta",
   description:
-    "Argueta Roofing serves East Hartford, Hartford, New Haven, Springfield, Worcester, Providence, Boston, and jobs up to four hours from East Hartford, CT.",
+    "Commercial roofing across Connecticut and New England: Hartford, New Haven, Springfield, Worcester, Providence, Boston, Albany. Free on-site estimates.",
   hero: { src: "/images/gallery/02.jpg", alt: "A flat roof under open sky" },
-  h1: "Areas We Serve",
-  lede: "Roofing, demolition, and asbestos removal across Connecticut and New England. Call (470) 624-1232 for scheduling.",
+  h1: "Commercial Roofing Service Areas",
+  lede: "Commercial roofing, flat roof replacement, demolition, and asbestos removal across Connecticut and New England. Call (470) 624-1232 to schedule a free on-site estimate.",
   hub: {
-    title: "East Hartford, CT — Our Primary Hub",
+    title: "East Hartford, CT: Our Primary Hub",
     note: "Fastest scheduling · Greater Hartford",
   },
+  /** `title` heads the group on the hub; `region` is the short name the city pages use */
   groups: [
     {
       title: "Greater Hartford",
-      note: "Home base: East Hartford and Hartford County",
+      region: "Greater Hartford",
+      note: "Home base: commercial roofing in East Hartford and Hartford County",
       slugs: [
         "east-hartford-ct",
         "hartford-ct",
@@ -43,8 +47,9 @@ export const locationsPage = {
       ],
     },
     {
-      title: "Across Connecticut",
-      note: "Cities we serve throughout the state",
+      title: "Commercial Roofing Across Connecticut",
+      region: "Across Connecticut",
+      note: "Cities where we replace and repair commercial roofs",
       slugs: [
         "new-haven-ct",
         "new-britain-ct",
@@ -55,7 +60,8 @@ export const locationsPage = {
       ],
     },
     {
-      title: "New England & New York",
+      title: "Commercial Roofing in New England & New York",
+      region: "New England & New York",
       note: "Jobs up to four hours from East Hartford",
       slugs: [
         "springfield-ma",
@@ -72,14 +78,16 @@ export const locations: Location[] = [
   {
     slug: "east-hartford-ct",
     name: "East Hartford",
-    title: "Roofing & Demolition in East Hartford, CT | Argueta Roofing",
+    title: "Flat Roof Repair & Replacement East Hartford, CT | Argueta",
     description:
-      "Flat roofing, tear-offs, demolition, and asbestos removal from our home base in East Hartford. Free estimates from Argueta Roofing. Call (470) 624-1232.",
-    lede: "Flat roofing, tear-offs, demolition, and asbestos removal from our home base in East Hartford.",
+      "Flat roof repair and replacement in East Hartford, CT from our home base: fastest scheduling, tear-offs, demolition. Free on-site estimate: (470) 624-1232.",
+    // the home page targets "commercial roofing contractor East Hartford"
+    h1: "Flat Roof Repair & Replacement in East Hartford, CT",
+    lede: "Flat roof repair and replacement, tear-offs, demolition, and asbestos removal from our home base in East Hartford, CT.",
     body: [
-      "East Hartford is where Argueta Roofing is based, which means the quickest inspections and the shortest drive to your building. The town's mix of industrial buildings, retail plazas, and older commercial blocks along Main Street and Silver Lane is exactly the kind of flat and low-slope roofing we work on every week.",
+      "East Hartford is where Argueta Roofing is based, which means the quickest flat roof inspections and the shortest drive to your building. The town's mix of industrial buildings, retail plazas, and older commercial blocks along Main Street and Silver Lane is exactly the kind of flat and low-slope roofing we repair and replace every week.",
       "Many of these roofs have been patched for years. We inspect the whole surface, check for wet insulation and failing flashings, and tell you honestly whether another repair makes sense or whether it's time for a tear-off and a new single-ply system.",
-      "When a renovation needs demolition or the removal of old asbestos-containing materials first, our crew handles that too, so the whole job runs on one schedule from one local contractor.",
+      "When a renovation needs demolition or the removal of old asbestos-containing materials first, our crew handles that too, so the whole job runs on one schedule from one local East Hartford contractor. Call for a free on-site roof estimate.",
     ],
     highlights: [
       "Home base with fastest scheduling",
@@ -93,14 +101,14 @@ export const locations: Location[] = [
   {
     slug: "hartford-ct",
     name: "Hartford",
-    title: "Roofing & Demolition in Hartford, CT | Argueta Roofing",
+    title: "Commercial Roofing in Hartford, CT | Argueta Roofing",
     description:
-      "Commercial roof replacement, repairs, and demolition for Hartford's offices, mixed-use blocks, and older brick buildings. Free estimates from Argueta Roofing. Call (470) 624-1232.",
-    lede: "Commercial roof replacement, repairs, and demolition for Hartford's offices, mixed-use blocks, and older brick buildings.",
+      "Commercial roofing in Hartford, CT: flat roof replacement and repairs for offices, mixed-use and older brick buildings, plus demolition. Free estimates.",
+    lede: "Commercial roof replacement, flat roof repairs, and demolition for Hartford's offices, mixed-use blocks, and older brick buildings.",
     body: [
-      "Hartford is just across the river from our shop, so city jobs get fast scheduling. The capital's older brick buildings, mixed-use blocks, and low-rise commercial properties often carry roofs that have been layered and patched for decades.",
+      "Hartford is just across the river from our shop, so commercial roofing jobs in the city get fast scheduling. The capital's older brick buildings, mixed-use blocks, and low-rise commercial properties often carry roofs that have been layered and patched for decades.",
       "We tear those roofs back to the deck when they need it, repair what's underneath, and install new insulation and membrane with properly flashed parapets and drains. Tight city sites get planned access and debris removal so neighbors and tenants aren't disrupted.",
-      "Renovating an older Hartford building? We can test for and remove asbestos-containing materials and handle interior demolition before the new work starts.",
+      "Renovating an older Hartford building? We can test for and remove asbestos-containing materials and handle interior demolition before the new work starts. Request a free written estimate for your Hartford roof.",
     ],
     highlights: [
       "Minutes from our East Hartford base",
@@ -114,14 +122,14 @@ export const locations: Location[] = [
   {
     slug: "manchester-ct",
     name: "Manchester",
-    title: "Roofing & Demolition in Manchester, CT | Argueta Roofing",
+    title: "Commercial Roofing in Manchester, CT | Argueta Roofing",
     description:
-      "Flat roof replacement and repair for Manchester's retail centers, offices, and light-industrial buildings. Free estimates from Argueta Roofing. Call (470) 624-1232.",
-    lede: "Flat roof replacement and repair for Manchester's retail centers, offices, and light-industrial buildings.",
+      "Commercial roofing in Manchester, CT: flat roof replacement, TPO installs, and leak repairs for retail centers and offices. Free estimates with photos.",
+    lede: "Commercial flat roof replacement and repair for Manchester's retail centers, offices, and light-industrial buildings.",
     body: [
       "Manchester's retail corridors, office parks, and light-industrial buildings rely on large flat roofs crowded with rooftop units, and those units are where most leaks start. We pay special attention to curbs, flashings, and walkway pads so service traffic doesn't wear holes in your membrane.",
-      "Whether you need a single leak tracked down or a full tear-off and new TPO roof, you'll get a written estimate with photos from the inspection so you can see what we saw.",
-      "Being next door in East Hartford means Manchester jobs get quick response times and easy follow-up.",
+      "Whether you need a single flat roof leak repair or a full tear-off and new TPO roof, you'll get a written estimate with photos from the inspection so you can see what we saw.",
+      "Being next door in East Hartford means Manchester commercial roofing jobs get quick response times and easy follow-up.",
     ],
     highlights: [
       "Retail and office flat roofs",
@@ -135,13 +143,13 @@ export const locations: Location[] = [
   {
     slug: "glastonbury-ct",
     name: "Glastonbury",
-    title: "Roofing & Demolition in Glastonbury, CT | Argueta Roofing",
+    title: "Commercial Roofing in Glastonbury, CT | Argueta Roofing",
     description:
-      "Roofing repairs, replacements, and demolition for Glastonbury's commercial buildings and professional offices. Free estimates from Argueta Roofing. Call (470) 624-1232.",
-    lede: "Roofing repairs, replacements, and demolition for Glastonbury's commercial buildings and professional offices.",
+      "Commercial roofing in Glastonbury, CT: low-slope roof repairs, flat roof replacements, and selective demolition for offices and retail. Free estimates.",
+    lede: "Commercial roof repairs, flat roof replacements, and demolition for Glastonbury's professional offices and retail buildings.",
     body: [
       "Glastonbury sits right next to East Hartford, and its professional offices, retail plazas, and commercial buildings along the Main Street and Route 2 corridors are a short drive from our shop.",
-      "We inspect low-slope roofs for the problems that don't show from the ground: ponding water, open seams, and soft insulation. Then we give you a straight recommendation and a written price.",
+      "We inspect commercial low-slope roofs for the problems that don't show from the ground: ponding water, open seams, and soft insulation. Then we give you a straight repair-or-replace recommendation and a free written price.",
       "For renovations, we also handle selective demolition and asbestos removal so the project can move forward with one contractor.",
     ],
     highlights: [
@@ -156,13 +164,13 @@ export const locations: Location[] = [
   {
     slug: "west-hartford-ct",
     name: "West Hartford",
-    title: "Roofing & Demolition in West Hartford, CT | Argueta Roofing",
+    title: "Commercial Roofing in West Hartford, CT | Argueta Roofing",
     description:
-      "Commercial roofing and renovation demolition for West Hartford's storefronts, offices, and mixed-use buildings. Free estimates from Argueta Roofing. Call (470) 624-1232.",
-    lede: "Commercial roofing and renovation demolition for West Hartford's storefronts, offices, and mixed-use buildings.",
+      "Commercial roofing in West Hartford, CT: storefront and mixed-use roof repairs, recovers, and flat roof replacements, plus demolition. Free estimates.",
+    lede: "Commercial roofing, flat roof replacement, and renovation demolition for West Hartford's storefronts, offices, and mixed-use buildings.",
     body: [
       "West Hartford's busy commercial centers mean roof work has to be planned around customers, tenants, and tight parking. We schedule material deliveries and debris removal to keep sidewalks and storefronts clear.",
-      "From small storefront roofs to larger office and mixed-use buildings, we handle repairs, recovers, and full replacements with single-ply systems detailed around every penetration.",
+      "From small storefront roofs to larger office and mixed-use buildings, our commercial roofing crew handles repairs, recovers, and full flat roof replacements with single-ply systems detailed around every penetration.",
       "Older buildings being renovated often need demolition or asbestos removal first. We can take care of that part of the job too.",
     ],
     highlights: [
@@ -177,14 +185,14 @@ export const locations: Location[] = [
   {
     slug: "windsor-ct",
     name: "Windsor",
-    title: "Roofing & Demolition in Windsor, CT | Argueta Roofing",
+    title: "Commercial Roofing in Windsor, CT | Argueta Roofing",
     description:
-      "Large flat roof installs, tear-offs, and repairs for Windsor's warehouses, distribution centers, and office parks. Free estimates from Argueta Roofing. Call (470) 624-1232.",
-    lede: "Large flat roof installs, tear-offs, and repairs for Windsor's warehouses, distribution centers, and office parks.",
+      "Commercial roofing in Windsor, CT: large TPO installs, warehouse roof replacements, tear-offs, and repairs near Bradley Airport. Free written estimates.",
+    lede: "Large commercial flat roof installs, warehouse roof replacements, tear-offs, and repairs for Windsor's distribution centers and office parks.",
     body: [
       "Windsor's warehouses, distribution centers, and office parks near Bradley Airport have some of the largest flat roofs in the region. On roofs that size, small problems spread: one clogged drain or failed seam can soak a lot of insulation before anyone notices.",
       "We plan big tear-offs and installs in sections so the building stays dry and operations keep running, then fasten and weld the new membrane with drains, walkway pads, and rooftop units properly detailed.",
-      "Need a roof survey before budgeting a replacement? We'll inspect, photograph, and give you a written estimate you can take to ownership.",
+      "Need a commercial roof survey before budgeting a replacement? We'll inspect, photograph, and give you a free written estimate you can take to ownership.",
     ],
     highlights: [
       "Warehouse and distribution roofs",
@@ -198,12 +206,12 @@ export const locations: Location[] = [
   {
     slug: "new-haven-ct",
     name: "New Haven",
-    title: "Roofing & Demolition in New Haven, CT | Argueta Roofing",
+    title: "Commercial Roofing in New Haven, CT | Argueta Roofing",
     description:
-      "Commercial roof replacement, demolition, and asbestos removal for New Haven's older brick and mixed-use buildings. Free estimates from Argueta Roofing. Call (470) 624-1232.",
-    lede: "Commercial roof replacement, demolition, and asbestos removal for New Haven's older brick and mixed-use buildings.",
+      "Commercial roofing in New Haven, CT: flat roof replacement for older brick and mixed-use buildings, plus demolition and asbestos removal. Free estimates.",
+    lede: "Commercial roof replacement, flat roof repairs, demolition, and asbestos removal for New Haven's older brick and mixed-use buildings.",
     body: [
-      "New Haven has a deep stock of older brick and mixed-use buildings, and many of them carry roofs built up in layers over the decades. When it's time to replace, we tear off to the deck, fix what's underneath, and install a new single-ply system with tight details at parapets and drains.",
+      "New Haven has a deep stock of older brick and mixed-use buildings, and many of them carry roofs built up in layers over the decades. When it's time for a commercial roof replacement, we tear off to the deck, fix what's underneath, and install a new single-ply system with tight details at parapets and drains.",
       "Urban job sites need planning: material lifts, debris chutes, and protected sidewalks. We work all of that out before day one.",
       "Older buildings also mean a higher chance of asbestos in roofing, flooring, or insulation. We make sure suspect materials are tested and removed properly before renovation or demolition begins.",
     ],
@@ -219,14 +227,14 @@ export const locations: Location[] = [
   {
     slug: "new-britain-ct",
     name: "New Britain",
-    title: "Roofing & Demolition in New Britain, CT | Argueta Roofing",
+    title: "Commercial Roofing in New Britain, CT | Argueta Roofing",
     description:
-      "Flat roofing, tear-offs, and demolition for New Britain's former factory buildings and commercial properties. Free estimates from Argueta Roofing. Call (470) 624-1232.",
-    lede: "Flat roofing, tear-offs, and demolition for New Britain's former factory buildings and commercial properties.",
+      "Commercial roofing in New Britain, CT: flat roof replacement and tear-offs for former factory buildings, plus interior demolition. Free estimates.",
+    lede: "Commercial flat roofing, tear-offs, and demolition for New Britain's former factory buildings and commercial properties.",
     body: [
       "New Britain grew up as an industrial city, and many of its former factory and commercial buildings are now being reused. Those roofs are often large, old, and overdue for replacement.",
       "We tear off failed roofing, repair decks, and install new insulation and membrane sized for the building's drainage. When a building is being converted, we can handle interior demolition and asbestos removal as part of the same contract.",
-      "New Britain is a short drive from East Hartford, so inspections and estimates are easy to schedule.",
+      "New Britain is a short drive from East Hartford, so commercial roof inspections and free estimates are easy to schedule.",
     ],
     highlights: [
       "Former industrial and mill buildings",
@@ -240,14 +248,14 @@ export const locations: Location[] = [
   {
     slug: "waterbury-ct",
     name: "Waterbury",
-    title: "Roofing & Demolition in Waterbury, CT | Argueta Roofing",
+    title: "Commercial Roofing in Waterbury, CT | Argueta Roofing",
     description:
-      "Commercial roofing, demolition, and asbestos removal for Waterbury's mill-era and commercial buildings. Free estimates from Argueta Roofing. Call (470) 624-1232.",
-    lede: "Commercial roofing, demolition, and asbestos removal for Waterbury's mill-era and commercial buildings.",
+      "Commercial roofing in Waterbury, CT: flat roof replacement for mill-era buildings, plus demolition and asbestos removal. Free on-site estimates.",
+    lede: "Commercial roofing, flat roof replacement, demolition, and asbestos removal for Waterbury's mill-era and commercial buildings.",
     body: [
       "Waterbury's brass-mill history left the city with large masonry buildings that are now warehouses, workshops, and offices. Their roofs tend to be wide, flat, and full of old penetrations that leak.",
       "We remove what's failed, repair the deck, and install a new roof with every penetration either properly flashed or removed. For older buildings, we make sure asbestos-containing roofing and insulation are identified and handled correctly.",
-      "Demolition for renovation or reuse? Our crew can take care of that too.",
+      "Demolition for renovation or reuse? Our crew can take care of that too. Call for a free Waterbury roof estimate.",
     ],
     highlights: [
       "Mill-era building experience",
@@ -261,13 +269,13 @@ export const locations: Location[] = [
   {
     slug: "middletown-ct",
     name: "Middletown",
-    title: "Roofing & Demolition in Middletown, CT | Argueta Roofing",
+    title: "Commercial Roofing in Middletown, CT | Argueta Roofing",
     description:
-      "Roof repairs, replacements, and renovation demolition for Middletown's commercial and institutional buildings. Free estimates from Argueta Roofing. Call (470) 624-1232.",
-    lede: "Roof repairs, replacements, and renovation demolition for Middletown's commercial and institutional buildings.",
+      "Commercial roofing in Middletown, CT: leak tracing and repair, roof replacements, and renovation demolition for commercial buildings. Free estimates.",
+    lede: "Commercial roof repairs, replacements, and renovation demolition for Middletown's commercial and institutional buildings.",
     body: [
       "Middletown's Main Street storefronts, offices, and institutional buildings are about half an hour south of our base, so we schedule inspections there regularly.",
-      "We trace leaks to their source instead of patching the stain on the ceiling, and when a roof is past repair we give you a clear written estimate for a full replacement.",
+      "We trace roof leaks to their source instead of patching the stain on the ceiling, and when a commercial roof is past repair we give you a clear, free written estimate for a full replacement.",
       "Renovation projects can lean on us for demolition and asbestos removal before the new work begins.",
     ],
     highlights: [
@@ -282,14 +290,14 @@ export const locations: Location[] = [
   {
     slug: "norwich-ct",
     name: "Norwich",
-    title: "Roofing & Demolition in Norwich, CT | Argueta Roofing",
+    title: "Commercial Roofing in Norwich, CT | Argueta Roofing",
     description:
-      "Flat roof replacement, tear-offs, and demolition for Norwich and eastern Connecticut commercial buildings. Free estimates from Argueta Roofing. Call (470) 624-1232.",
-    lede: "Flat roof replacement, tear-offs, and demolition for Norwich and eastern Connecticut commercial buildings.",
+      "Commercial roofing in Norwich and eastern CT: flat roof replacement and tear-offs for older commercial and mill buildings, plus demolition. Free estimates.",
+    lede: "Commercial flat roof replacement, tear-offs, and demolition for Norwich and eastern Connecticut commercial buildings.",
     body: [
       "Norwich and the surrounding towns of eastern Connecticut have a large share of older commercial and former mill buildings, many with roofs that have outlived several rounds of patching.",
       "We inspect, give you a written recommendation, and then handle the tear-off and new roof with our own crew, including the details at drains, edges, and rooftop equipment.",
-      "If the building needs demolition or asbestos removal before a renovation, we can include it in the same estimate.",
+      "If the building needs demolition or asbestos removal before a renovation, we can include it in the same free estimate.",
     ],
     highlights: [
       "Eastern Connecticut coverage",
@@ -303,13 +311,13 @@ export const locations: Location[] = [
   {
     slug: "bridgeport-ct",
     name: "Bridgeport",
-    title: "Roofing & Demolition in Bridgeport, CT | Argueta Roofing",
+    title: "Commercial Roofing in Bridgeport, CT | Argueta Roofing",
     description:
-      "Commercial roofing, demolition, and asbestos removal for Bridgeport's industrial and mixed-use buildings. Free estimates from Argueta Roofing. Call (470) 624-1232.",
-    lede: "Commercial roofing, demolition, and asbestos removal for Bridgeport's industrial and mixed-use buildings.",
+      "Commercial roofing in Bridgeport, CT: wind-ready flat roof replacements for industrial and mixed-use buildings, plus demolition and asbestos removal.",
+    lede: "Commercial roofing, flat roof replacement, demolition, and asbestos removal for Bridgeport's industrial and mixed-use buildings.",
     body: [
       "Bridgeport's industrial buildings and mixed-use blocks deal with coastal wind and weather, which puts extra stress on roof edges, seams, and flashings.",
-      "We pay close attention to perimeter securement and edge details on every install, and we replace failed roofs down to the deck when patching no longer makes sense.",
+      "We pay close attention to perimeter securement and edge details on every commercial roof install, and we replace failed roofs down to the deck when patching no longer makes sense.",
       "Older Bridgeport buildings being renovated often need demolition and asbestos removal first. We handle both.",
     ],
     highlights: [
@@ -324,13 +332,13 @@ export const locations: Location[] = [
   {
     slug: "springfield-ma",
     name: "Springfield",
-    title: "Roofing & Demolition in Springfield, MA | Argueta Roofing",
+    title: "Commercial Roofing in Springfield, MA | Argueta Roofing",
     description:
-      "Commercial flat roofing, tear-offs, and demolition for Springfield, Massachusetts and the Pioneer Valley. Free estimates from Argueta Roofing. Call (470) 624-1232.",
-    lede: "Commercial flat roofing, tear-offs, and demolition for Springfield, Massachusetts and the Pioneer Valley.",
+      "Commercial roofing in Springfield, MA and the Pioneer Valley: flat roof repairs, replacements, and tear-offs for warehouses. Free on-site estimates.",
+    lede: "Commercial flat roofing, roof replacements, tear-offs, and demolition for Springfield, Massachusetts and the Pioneer Valley.",
     body: [
       "Springfield is less than an hour up I-91 from our shop, so western Massachusetts jobs are a regular part of our schedule.",
-      "The city's warehouses, commercial buildings, and older brick blocks often have large flat roofs that need either focused repairs or a full replacement. We inspect, recommend, and do the work with our own crew.",
+      "The city's warehouses, commercial buildings, and older brick blocks often have large flat roofs that need either focused repairs or a full commercial roof replacement. We inspect, recommend, and do the work with our own crew.",
       "Demolition and asbestos removal for renovation projects can be part of the same contract.",
     ],
     highlights: [
@@ -345,14 +353,14 @@ export const locations: Location[] = [
   {
     slug: "worcester-ma",
     name: "Worcester",
-    title: "Roofing & Demolition in Worcester, MA | Argueta Roofing",
+    title: "Commercial Roofing in Worcester, MA | Argueta Roofing",
     description:
-      "Roof replacement, demolition, and asbestos removal for Worcester's mill buildings and commercial properties. Free estimates from Argueta Roofing. Call (470) 624-1232.",
-    lede: "Roof replacement, demolition, and asbestos removal for Worcester's mill buildings and commercial properties.",
+      "Commercial roofing in Worcester, MA: flat roof replacement for mill and industrial buildings being converted, plus demolition. Free on-site estimates.",
+    lede: "Commercial roof replacement, demolition, and asbestos removal for Worcester's mill buildings and commercial properties.",
     body: [
       "Worcester has a long industrial history and plenty of large masonry buildings that are being put back to work as offices, apartments, and workshops. Those conversions usually start with the roof.",
       "We tear off failed roofing, repair decks, and install new insulated single-ply systems. When older materials may contain asbestos, we make sure they're tested and removed correctly before demolition or renovation starts.",
-      "Worcester is an easy drive from East Hartford, and we schedule inspections there regularly.",
+      "Worcester is an easy drive from East Hartford, and we schedule commercial roof inspections and free estimates there regularly.",
     ],
     highlights: [
       "Mill and industrial buildings",
@@ -366,12 +374,12 @@ export const locations: Location[] = [
   {
     slug: "providence-ri",
     name: "Providence",
-    title: "Roofing & Demolition in Providence, RI | Argueta Roofing",
+    title: "Commercial Roofing in Providence, RI | Argueta Roofing",
     description:
-      "Commercial roofing and renovation demolition for Providence, Rhode Island and surrounding communities. Free estimates from Argueta Roofing. Call (470) 624-1232.",
-    lede: "Commercial roofing and renovation demolition for Providence, Rhode Island and surrounding communities.",
+      "Commercial roofing in Providence, RI: flat roof replacements and repairs for mill and older commercial buildings, plus renovation demolition. Free estimates.",
+    lede: "Commercial roofing, flat roof replacement, and renovation demolition for Providence, Rhode Island and surrounding communities.",
     body: [
-      "Providence is about an hour and a half from East Hartford, and its former mills and older commercial buildings keep us busy with tear-offs and replacements.",
+      "Providence is about an hour and a half from East Hartford, and its former mills and older commercial buildings keep us busy with commercial roof tear-offs and replacements.",
       "Urban sites get planned material handling and debris removal so the work stays safe for tenants and neighbors. On the roof, we detail every drain, parapet, and penetration so the new system stays watertight.",
       "If your renovation needs demolition or asbestos removal first, we can handle that part too.",
     ],
@@ -387,14 +395,14 @@ export const locations: Location[] = [
   {
     slug: "boston-ma",
     name: "Boston",
-    title: "Roofing & Demolition in Boston, MA | Argueta Roofing",
+    title: "Commercial Roofing in Boston, MA | Argueta Roofing",
     description:
-      "Flat roof replacement, tear-offs, and demolition for commercial buildings in the Boston area. Free estimates from Argueta Roofing. Call (470) 624-1232.",
-    lede: "Flat roof replacement, tear-offs, and demolition for commercial buildings in the Boston area.",
+      "Commercial roofing in the Boston area: flat roof replacements, tear-offs, and demolition with planned staging for tight urban sites. Free estimates.",
+    lede: "Commercial flat roof replacement, tear-offs, and demolition for commercial buildings in the Boston area.",
     body: [
       "Boston is within our four-hour travel range, and we take on commercial roofing, tear-off, and demolition projects in the city and surrounding communities.",
       "Larger projects get a written plan for staging, material lifts, and debris removal before work starts, so the job runs smoothly on tight urban sites.",
-      "Call to talk through your project and schedule an on-site inspection.",
+      "Call to talk through your commercial roofing project and schedule a free on-site inspection.",
     ],
     highlights: [
       "Commercial flat roof replacements",
@@ -408,14 +416,14 @@ export const locations: Location[] = [
   {
     slug: "albany-ny",
     name: "Albany",
-    title: "Roofing & Demolition in Albany, NY | Argueta Roofing",
+    title: "Commercial Roofing in Albany, NY | Argueta Roofing",
     description:
-      "Commercial roofing, tear-offs, and demolition for Albany and New York's Capital Region. Free estimates from Argueta Roofing. Call (470) 624-1232.",
-    lede: "Commercial roofing, tear-offs, and demolition for Albany and New York's Capital Region.",
+      "Commercial roofing in Albany and the Capital Region: large flat roof installs, tear-offs, and demolition built for snow load. Free on-site estimates.",
+    lede: "Commercial roofing, flat roof installs, tear-offs, and demolition for Albany and New York's Capital Region.",
     body: [
       "Albany and the Capital Region are about two hours from East Hartford, within the range we travel for commercial roofing and demolition work.",
       "Upstate winters are hard on flat roofs, so we focus on proper drainage, well-secured edges, and tight seams that hold up to snow load and freeze-thaw cycles.",
-      "Get in touch to schedule an inspection and a written estimate.",
+      "Get in touch to schedule a free commercial roof inspection and a written estimate.",
     ],
     highlights: [
       "Capital Region coverage",

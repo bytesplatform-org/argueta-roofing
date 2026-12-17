@@ -444,11 +444,12 @@ export default function Areas({ estimateHref = "#estimate" }: { estimateHref?: s
               Coverage
             </p>
             <h2 ref={title} className="h2 areas-title">
-              Areas we <em>serve</em>
+              Commercial Roofing Service Areas in <em>CT, MA, RI &amp; NY</em>
             </h2>
             <p className="lede">
               Based in East Hartford, Connecticut, with crews traveling up to
-              four hours for commercial roofing, demolition, and asbestos work.
+              four hours for commercial roofing, flat roof replacement,
+              demolition, and asbestos work.
             </p>
             <ul className="areas-pills">
               <li data-tone="red">

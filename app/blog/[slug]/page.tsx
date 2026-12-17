@@ -20,20 +20,34 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   const { slug } = await params;
   const post = posts.find((p) => p.slug === slug);
   if (!post) return {};
-  const title = `${post.title} | Argueta Roofing`;
+  const { metaTitle: title, metaDescription: description } = post;
   return {
     title,
-    description: post.excerpt,
+    description,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
       title,
-      description: post.excerpt,
+      description,
       url: `/blog/${post.slug}`,
       publishedTime: post.date,
       images: [post.image],
     },
   };
+}
+
+/** [words](/path) in a paragraph becomes a link */
+function withLinks(text: string) {
+  return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part, i) => {
+    const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+    return m ? (
+      <a key={i} href={m[2]}>
+        {m[1]}
+      </a>
+    ) : (
+      part
+    );
+  });
 }
 
 export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
@@ -47,7 +61,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
-    description: post.excerpt,
+    description: post.metaDescription,
     datePublished: post.date,
     image: `${business.url}${post.image}`,
     author: { "@type": "Organization", name: business.name, url: business.url },
@@ -72,7 +86,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             <article className="post-body">
               {post.body.map((p, n) => (
                 <p key={n} className={n === 0 ? "post-first" : undefined}>
-                  {p}
+                  {withLinks(p)}
                 </p>
               ))}
             </article>

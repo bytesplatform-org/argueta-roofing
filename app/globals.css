@@ -579,8 +579,10 @@ main,
 /* ------------------------------------------------------------------ hero */
 .hero {
   position: relative;
-  height: 100svh;
-  min-height: 640px;
+  /* a full screen, or more when the copy needs it (short phones) */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: max(100svh, 640px);
   overflow: clip;
   touch-action: pan-y;
 }
@@ -594,8 +596,9 @@ main,
 }
 .hero-inner {
   position: relative;
-  height: 100%;
   display: grid;
+  /* never wider than the screen, so the headline can be measured against it */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
   padding: 104px var(--gutter) 32px;
 }
@@ -630,7 +633,9 @@ main,
 .hero-title {
   align-self: end;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(16px, 2.4vh, 28px);
+  padding-top: 16px;
   padding-bottom: clamp(24px, 4.5vh, 56px);
   font-weight: inherit;
 }
@@ -648,10 +653,11 @@ main,
 }
 .hero-big {
   display: grid;
-  font-size: calc(clamp(60px, 14.2vw, 300px) * var(--fit, 1));
+  grid-template-columns: minmax(0, 1fr);
+  font-size: calc(min(clamp(36px, 8.2vw, 200px), 15svh) * var(--fit, 1));
   font-weight: 700;
   font-stretch: 125%;
-  line-height: 0.84;
+  line-height: 0.96;
   letter-spacing: -0.045em;
   color: var(--on-dark);
 }
@@ -672,7 +678,7 @@ main,
   --seam: 1;
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.8fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 24px 48px;
   align-items: end;
   padding-top: 24px;
@@ -716,16 +722,23 @@ main,
     padding-bottom: 20px;
   }
   .hero-big {
-    font-size: 17.5vw;
+    font-size: calc(11.5vw * var(--fit, 1));
     font-stretch: 100%;
     letter-spacing: -0.04em;
   }
   .hero-base {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 18px;
   }
   .hero-actions {
     flex-direction: column;
+  }
+  /* the Spanish label is longer than a phone is wide */
+  .hero-actions .btn {
+    padding-inline: 14px;
+    white-space: normal;
+    line-height: 1.15;
+    text-align: center;
   }
   .hero-top {
     justify-content: flex-start;
@@ -791,6 +804,10 @@ main,
   flex-direction: column;
   justify-content: center;
   gap: 20px;
+}
+/* the slots clip, so they must not be squeezed */
+.svc-item > * {
+  flex: none;
 }
 .svc-item .num {
   font-family: var(--font-plex-mono), monospace;
@@ -949,10 +966,11 @@ html.translated-ltr .svc-lang[data-lang="es"] {
     grid-template-columns: 1fr;
   }
   .svc-pin {
-    grid-template-columns: 1fr;
-    grid-template-rows: 44svh 1fr;
-    gap: 24px;
-    padding-block: 88px 32px;
+    /* the copy takes the room it needs, the photo what is left */
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 20px;
+    padding-block: 80px 24px;
     align-items: stretch;
   }
   .svc-media {
@@ -961,13 +979,17 @@ html.translated-ltr .svc-lang[data-lang="es"] {
   }
   .svc-copy {
     height: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
   .svc-item {
+    position: relative;
+    grid-area: 1 / 1;
     justify-content: flex-start;
-    gap: 14px;
+    gap: 12px;
   }
   .svc-item h3 {
-    font-size: 40px;
+    font-size: clamp(30px, 8.6vw, 40px);
   }
   .svc-ticks {
     display: none;
@@ -3181,15 +3203,14 @@ html.is-locked {
 /* ---------------------------------------------------------- page hero */
 .pg-hero {
   position: relative;
-  height: 100svh;
-  min-height: 640px;
+  min-height: max(100svh, 640px);
   overflow: clip;
   display: flex;
   align-items: flex-end;
   background: var(--night);
 }
 .pg-hero[data-compact] {
-  height: 92svh;
+  min-height: max(92svh, 640px);
 }
 .pg-hero-media {
   position: absolute;
@@ -3210,10 +3231,34 @@ html.is-locked {
   position: relative;
   display: grid;
   gap: 28px;
+  /* clear of the menu when the copy fills the screen */
+  padding-top: 104px;
   padding-bottom: clamp(48px, 9vh, 110px);
 }
 .pg-hero-title {
   max-width: 13ch;
+}
+/* longer names step down a size so they hold the same few lines */
+.pg-hero-title[data-size="m"] {
+  max-width: 17ch;
+  font-size: clamp(42px, 6.6vw, 108px);
+  line-height: 0.94;
+}
+.pg-hero-title[data-size="s"] {
+  max-width: 24ch;
+  font-size: clamp(36px, 5vw, 84px);
+  line-height: 0.98;
+}
+/* the page is in Spanish: the title already is */
+html.translated-ltr .pg-hero-es {
+  display: none;
+}
+/* the two languages take a line each */
+.pg-hero-title:has(.pg-hero-es) {
+  max-width: 24ch;
+}
+.pg-hero-es > span {
+  display: block;
 }
 .pg-hero[data-compact] .pg-hero-title {
   max-width: 19ch;
@@ -3754,6 +3799,16 @@ html.is-locked {
   font-size: 19px;
   line-height: 1.7;
   color: var(--ink-2);
+}
+.post-body a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.post-body a:hover {
+  color: var(--red);
 }
 .post-first {
   font-size: clamp(21px, 1.7vw, 25px);

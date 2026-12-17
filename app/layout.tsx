@@ -24,9 +24,9 @@ const serif = Instrument_Serif({
   style: "italic",
 });
 
-const title = "Argueta Roofing | Commercial Roofing & Demolition in East Hartford, CT";
+const title = "Commercial Roofing Contractor in East Hartford, CT | Argueta";
 const description =
-  "Flat and low-slope roofing, tear-offs, demolition, and asbestos removal from East Hartford, CT. Serving Connecticut and New England. Free estimates. Hablamos Español.";
+  "Commercial roofing contractor in East Hartford, CT. Flat roof replacement & repair (TPO, EPDM, PVC), tear-offs, and demolition. Free written estimates.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(business.url),

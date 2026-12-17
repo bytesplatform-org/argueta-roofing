@@ -48,7 +48,7 @@ export default function Process() {
             <b>12:00</b> How a job runs
           </p>
           <h2 ref={title} className="h2">
-            From roof walk to final walkthrough
+            How Your Free Roof Estimate Works, From Roof Walk to Final Walkthrough
           </h2>
           <div style={{ display: "grid", gap: 24, justifyItems: "start" }}>
             <p className="lede muted">A four-step process, so you always know what happens next and who is responsible for it.</p>

@@ -11,7 +11,7 @@ export const business = {
   email: "arguetaivis3@gmail.com",
   base: "East Hartford, CT",
   hours: "Mon–Sat, 7 AM – 7 PM",
-  url: "https://argueta-roofing.com",
+  url: "https://www.thearguetaroofing.com",
 };
 
 export type Service = {
@@ -30,9 +30,9 @@ export const services: Service[] = [
   {
     slug: "roofing",
     n: "01",
-    title: "Roofing",
-    es: "Techos",
-    lead: "Flat and low-slope roof replacement, installation, and repair: TPO, EPDM, and PVC",
+    title: "Commercial Flat Roofing",
+    es: "Techos Comerciales",
+    lead: "Commercial flat and low-slope roof replacement, installation, and repair: TPO, EPDM, and PVC",
     body: "Flat roofs fail at the details: open seams, tired flashings, clogged drains, and wet insulation hiding under a membrane that still looks fine from the hatch.",
     includes: [
       "TPO, EPDM, and PVC single-ply systems",
@@ -45,9 +45,9 @@ export const services: Service[] = [
   {
     slug: "demolition",
     n: "02",
-    title: "Demolition",
-    es: "Demolición",
-    lead: "Roof tear-offs, interior demolition, and selective tear-outs with full debris removal",
+    title: "Commercial Demolition",
+    es: "Demolición Comercial",
+    lead: "Roof tear-offs, interior demolition, and selective demolition for commercial buildings, with full debris removal",
     body: "Good demolition is planned, not just loud. We look at what's staying, what's coming out, and how the debris leaves the building, so the next trade can start on time.",
     includes: [
       "Full roof tear-offs down to the deck",
@@ -60,9 +60,9 @@ export const services: Service[] = [
   {
     slug: "asbestos-removal",
     n: "03",
-    title: "Asbestos removal",
-    es: "Remoción de asbesto",
-    lead: "Testing coordination, containment, removal, and disposal of asbestos-containing materials",
+    title: "Asbestos Removal",
+    es: "Remoción de Asbesto",
+    lead: "Asbestos testing coordination, containment, removal, and disposal for renovations and demolition",
     body: "Many buildings put up before the 1980s still have asbestos in old roofing, flooring, siding, or insulation. Suspect materials get tested before anyone disturbs them.",
     includes: [
       "Testing of suspect materials before work begins",
@@ -112,7 +112,7 @@ export const habits = [
   },
   {
     title: "We travel for the work",
-    body: "Based in East Hartford, we take jobs up to four hours out: all of Connecticut, Massachusetts, Rhode Island, and eastern New York.",
+    body: "Based in East Hartford, we take commercial roofing jobs up to four hours out: all of Connecticut, Massachusetts, Rhode Island, and eastern New York.",
   },
   {
     title: "Walkthrough before we leave",
@@ -178,12 +178,12 @@ export function milesFromHome(p: { lat: number; lon: number }) {
 }
 
 export const faqs: [string, string][] = [
-  ["What kinds of roofs do you work on?", "Our focus is flat and low-slope roofing: TPO, EPDM, and PVC single-ply systems, plus repairs, flashings, drains, and rooftop-unit curbs. We also handle full tear-offs down to the deck. Call us about any roof and we'll tell you honestly whether it's a fit."],
-  ["Do you give free estimates?", "Yes. We come out, inspect the roof or the structure, and give you a written, itemized estimate at no cost and with no obligation."],
+  ["What types of commercial roofs do you work on?", "Our focus is commercial flat and low-slope roofing: TPO, EPDM, and PVC single-ply systems, plus leak repairs, flashings, drains, and rooftop-unit curbs. We also handle full tear-offs down to the deck. Call us about any roof and we'll tell you honestly whether it's a fit."],
+  ["Do you give free commercial roofing estimates?", "Yes. We come out, inspect the roof or the structure, and give you a written, itemized estimate for the repair, replacement, or demolition at no cost and with no obligation."],
   ["Should I repair or replace my flat roof?", "It depends on the membrane's age, how much of the insulation is wet, and how many leaks you're chasing. If repairs make sense, we'll say so. If the roof is past saving, we'll show you why with photos from the inspection."],
   ["How do you handle asbestos?", "Older roofing, flooring, siding, and insulation can contain asbestos. We have suspect materials tested before work starts, contain the work area, and remove and dispose of the material following Connecticut and federal rules. Ask us about your building during the estimate."],
   ["Do you do demolition along with the roofing?", "Yes. Interior demolition, tear-outs, and roof deck removal are part of what we do, which means one crew and one schedule when a renovation needs both."],
-  ["How far do you travel?", "We're based in East Hartford and take jobs up to about four hours away: all of Connecticut, plus Massachusetts, Rhode Island, and eastern New York. Not sure about your location? Call (470) 624-1232."],
+  ["How far do you travel?", "We're based in East Hartford and take commercial roofing jobs up to about four hours away: all of Connecticut, plus Massachusetts, Rhode Island, and eastern New York. Not sure about your location? Call (470) 624-1232."],
   ["¿Hablan español?", "Sí. Our team works in English and Spanish, so you can talk through your project in whichever language you prefer."],
 ];
 

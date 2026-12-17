@@ -21,7 +21,7 @@ export default function BlogPage() {
         image={blogPage.hero.src}
         alt={blogPage.hero.alt}
         stamp="07:00"
-        label="Roofing tips & insights"
+        label="Our Blog"
         title={blogPage.h1}
         lede={blogPage.lede}
       />

@@ -21,7 +21,7 @@ export default function ServicesPage() {
         image={servicesPage.hero.src}
         alt={servicesPage.hero.alt}
         stamp="07:00"
-        label="Services"
+        label="Commercial Roofing · Demolition · Asbestos"
         title={servicesPage.h1}
         lede={servicesPage.lede}
       >
@@ -78,7 +78,7 @@ export default function ServicesPage() {
         </section>
       </div>
 
-      <PageCta title={servicesPage.cta.title} body={servicesPage.cta.body} />
+      <PageCta title={servicesPage.cta.title} body={servicesPage.cta.body} button={servicesPage.cta.button} />
     </PageFrame>
   );
 }
