@@ -35,6 +35,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: { type: "website", siteName: business.name, title, description, url: "/", images: ["/images/og-image.png"] },
   twitter: { card: "summary_large_image", title, description, images: ["/images/og-image.png"] },
+  // Google Search Console ownership
+  verification: { google: "N9F44mG4bhsx0RmjJjO59c9OUOTAWswtdK0GXUiB_ho" },
 };
 
 export const viewport: Viewport = {
