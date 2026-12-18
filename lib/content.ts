@@ -11,7 +11,7 @@ export const business = {
   email: "arguetaivis3@gmail.com",
   base: "East Hartford, CT",
   hours: "Mon–Sat, 7 AM – 7 PM",
-  url: "https://argueta-roofing.com",
+  url: "https://www.thearguetaroofing.com",
 };
 
 export type Service = {
